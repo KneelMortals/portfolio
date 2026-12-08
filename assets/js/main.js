@@ -194,7 +194,7 @@
       knight.textContent = '♞';
       knight.style.cssText =
         'position:absolute;display:grid;place-items:center;font-size:clamp(18px,3.4vw,34px);' +
-        'color:#d4af37;text-shadow:0 0 18px rgba(212,175,55,.85);pointer-events:none;' +
+        'color:#b98b12;text-shadow:0 0 3px rgba(255,255,255,.9), 0 0 14px rgba(24,28,60,.45);pointer-events:none;' +
         'transition:transform .55s cubic-bezier(.22,1,.36,1);z-index:3';
       boardGrid.style.position = 'relative';
       boardGrid.appendChild(knight);
