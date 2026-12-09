@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <title>Shaurya Pratap Rai — Software Engineer — Résumé</title>
 <style>
-  @page { size: A4; margin: 10mm 12mm; }
+  @page { size: A4; margin: 9mm 11mm; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 8.8pt;
-    line-height: 1.26;
+    line-height: 1.24;
     color: #16150f;
     background: #fff;
   }
@@ -130,7 +130,7 @@
 
 <h2>Summary</h2>
 <p class="summary">
-  Software engineer building <strong>production mobile software end to end</strong> — the Flutter interface, the TypeScript Cloud Functions that own the business logic, and the Firestore security rules that decide who may write what. Currently shipping <strong>StayServe</strong>, a student housing marketplace with live bookings, UPI payments and an admin console. Third-year B.Tech CSE student (graduating 2028); open to internships now and full-time roles from 2028.
+  Software engineer building <strong>production mobile software end to end</strong> — the Flutter interface, the TypeScript Cloud Functions that own the logic, and the Firestore security rules that decide who may write what. Currently shipping <strong>StayServe</strong>, a student housing marketplace with live bookings, UPI payments and an admin console. Third-year B.Tech CSE student (graduating 2028); open to internships now and full-time roles from 2028.
 </p>
 
 <h2>Experience & Projects</h2>
@@ -170,8 +170,13 @@
   <div class="when">2026</div>
   <div class="what">
     <h3>A Normal Calculator — expression evaluator</h3>
-    <div class="org">Java · Command line</div>
-    <p>A command-line expression evaluator that honours operator precedence instead of evaluating left to right, using the two-stack shunting-yard algorithm with per-operator priorities and a clean separation between evaluator and CLI.</p>
+    <div class="org">Java 21 · Command line · MIT licensed</div>
+    <p>A command-line expression evaluator rebuilt as a small compiler: a lexer produces tokens, a recursive-descent parser builds an immutable syntax tree, and an evaluator computes the value — one class per stage, each tested on its own.</p>
+    <ul>
+      <li>Correct precedence and associativity: right-associative power, unary minus below the power operator, factorial, scientific notation and implicit multiplication (<code>2(3 + 4)</code>).</li>
+      <li>30 functions, 4 constants and variables that stay in scope; results are rounded so <code>0.1 + 0.2</code> prints <code>0.3</code>.</li>
+      <li>Failures repeat the input and point a caret at the offending character; 88 zero-dependency checks run in CI on every push.</li>
+    </ul>
   </div>
 </div>
 
@@ -196,7 +201,7 @@
   <p>Coursework: data structures, DBMS, OS, networks, automata theory, computer graphics.</p>
 </div>
 <h2>Interests & Leadership</h2>
-<p class="summary"><strong>Captain, Babu Banarasi Das University chess team</strong> — a university side role that involves organising the squad for rated inter-collegiate events. Also a rated chess player (FIDE 1598 rapid, 1631 blitz); that hobby led to the Lichess client above, but it is not the focus of this application.</p>
+<p class="summary"><strong>Captain, Babu Banarasi Das University chess team</strong> — organising the squad for rated inter-collegiate events. Also a rated chess player (FIDE 1598 rapid, 1631 blitz); that hobby led to the Lichess client above, but it is not the focus of this application.</p>
 
 <footer>
   <span>Shaurya Pratap Rai — Software Engineer</span>

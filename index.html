@@ -335,26 +335,60 @@
         <h3>A Normal Calculator</h3>
         <span class="entry__badge entry__badge--open">Open source</span>
       </div>
-      <p class="entry__role">Java · command line</p>
+      <p class="entry__role">Java 21 · command line · zero dependencies</p>
     </div>
 
     <div class="entry__grid entry__grid--single">
       <div class="entry__body">
         <h4 class="entry__sub">What it is</h4>
         <p>
-          A small command-line expression evaluator written to get operator
-          precedence right instead of evaluating left to right. It uses the
-          two-stack shunting-yard algorithm with per-operator priorities, and
-          keeps the evaluator separate from the CLI front end so the parsing
-          logic can be tested on its own.
+          A command-line expression evaluator I rebuilt from two files into a
+          small compiler. The source becomes tokens in a <strong>lexer</strong>,
+          the tokens become an immutable syntax tree in a
+          <strong>recursive-descent parser</strong>, and the tree becomes a
+          number in an <strong>evaluator</strong> — one class per stage, so the
+          parsing logic can be tested on its own.
+        </p>
+        <p>
+          It gets the awkward cases right: right-associative powers
+          (<code>2 ^ 3 ^ 2</code> is <code>512</code>), unary minus below the
+          power operator (<code>-2 ^ 2</code> is <code>-4</code>), factorial,
+          scientific notation, implicit multiplication like a phone calculator
+          (<code>2(3 + 4)</code>), 30 functions, 4 constants and variables that
+          stay in scope. When an expression is wrong, the error repeats your
+          input and puts a caret under the exact character that broke it.
         </p>
 
-        <pre class="code"><code><span class="c-p">$</span> <span class="c-s">java -jar calculator.jar "2 + 3 * 4"</span>
-  <span class="c-n">14</span>   <span class="c-c">// not 20 — precedence respected</span></code></pre>
+        <pre class="code"><code><span class="c-p">calc></span> <span class="c-s">2 + 3 * 4</span>
+  <span class="c-n">= 14</span>      <span class="c-c">// precedence, not left to right</span>
+
+<span class="c-p">calc></span> <span class="c-s">2 @ 3</span>
+  <span class="c-e">Error: Unexpected character '@'</span>
+  <span class="c-c">    2 @ 3</span>
+  <span class="c-c">      ^</span></code></pre>
+
+        <dl class="spec">
+          <div class="spec__row">
+            <dt>Pipeline</dt>
+            <dd>Lexer → recursive-descent parser → immutable AST → evaluator</dd>
+          </div>
+          <div class="spec__row">
+            <dt>Surface</dt>
+            <dd>30 functions, 4 constants, variables, factorial, scientific notation</dd>
+          </div>
+          <div class="spec__row">
+            <dt>Quality</dt>
+            <dd>88 zero-dependency checks, run on every push by GitHub Actions</dd>
+          </div>
+          <div class="spec__row">
+            <dt>Size</dt>
+            <dd>13 Java files · 1,323 lines · MIT licensed · no runtime dependencies</dd>
+          </div>
+        </dl>
 
         <div class="entry__links">
           <a class="btn btn--ink btn--sm" href="https://github.com/KneelMortals/A-Normal-Calculator" target="_blank" rel="noopener">Source code</a>
-          <span class="entry__linknote">Two source files · clean evaluator / CLI separation</span>
+          <span class="entry__linknote">Rebuilt from two files into a four-stage compiler</span>
         </div>
       </div>
     </div>
@@ -572,7 +606,7 @@
       <span class="timeline__year">2026</span>
       <div class="timeline__what">
         <h3>Open source releases</h3>
-        <p>Chess with Cmd Line (Lichess terminal client, MIT) and A Normal Calculator (Java expression evaluator) are published alongside this site.</p>
+        <p>Chess with Cmd Line (Lichess terminal client) and A Normal Calculator (Java expression evaluator) are published as MIT-licensed open source alongside this site.</p>
       </div>
     </div>
     <div class="timeline__row">

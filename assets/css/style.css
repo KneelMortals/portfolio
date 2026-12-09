@@ -810,6 +810,7 @@ body::before {
 .c-s { color: var(--text); font-weight: 500; }
 .c-c { color: var(--text-faint); }
 .c-n { color: var(--accent-2); font-weight: 700; }
+.c-e { color: var(--accent); font-weight: 600; }
 
 /* ---------- Side rail of an entry ---------- */
 .entry__side { display: flex; flex-direction: column; gap: 18px; }
