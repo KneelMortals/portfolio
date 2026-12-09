@@ -346,8 +346,8 @@
           small compiler. The source becomes tokens in a <strong>lexer</strong>,
           the tokens become an immutable syntax tree in a
           <strong>recursive-descent parser</strong>, and the tree becomes a
-          number in an <strong>evaluator</strong> — one class per stage, so the
-          parsing logic can be tested on its own.
+          number in an <strong>evaluator</strong> — one class per stage, each
+          with a single job.
         </p>
         <p>
           It gets the awkward cases right: right-associative powers
@@ -358,9 +358,14 @@
           stay in scope. When an expression is wrong, the error repeats your
           input and puts a caret under the exact character that broke it.
         </p>
+        <p>
+          A clone is all anyone needs. <code>./run</code> compiles the sources
+          and starts the calculator — no build tool, no dependencies, no
+          configuration.
+        </p>
 
-        <pre class="code"><code><span class="c-p">calc></span> <span class="c-s">2 + 3 * 4</span>
-  <span class="c-n">= 14</span>      <span class="c-c">// precedence, not left to right</span>
+        <pre class="code"><code><span class="c-p">$</span> <span class="c-s">./run "2 + 3 * 4"</span>
+  <span class="c-n">14</span>          <span class="c-c">// precedence, not left to right</span>
 
 <span class="c-p">calc></span> <span class="c-s">2 @ 3</span>
   <span class="c-e">Error: Unexpected character '@'</span>
@@ -377,12 +382,12 @@
             <dd>30 functions, 4 constants, variables, factorial, scientific notation</dd>
           </div>
           <div class="spec__row">
-            <dt>Quality</dt>
-            <dd>88 zero-dependency checks, run on every push by GitHub Actions</dd>
+            <dt>Run it</dt>
+            <dd>Clone and run — ./run on macOS and Linux, run.cmd on Windows</dd>
           </div>
           <div class="spec__row">
             <dt>Size</dt>
-            <dd>13 Java files · 1,323 lines · MIT licensed · no runtime dependencies</dd>
+            <dd>12 Java files · 1,090 lines · MIT licensed · no runtime dependencies</dd>
           </div>
         </dl>
 
