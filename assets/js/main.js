@@ -71,10 +71,10 @@
   /* ---------- Typewriter ---------- */
   var typedEl = document.getElementById('typed');
   var phrases = [
-    'Competitive Chess Player',
-    'FIDE Rated 1598 Rapid',
-    'Chess Instructor',
-    'Software Developer',
+    'Software Engineer · Flutter',
+    'Firebase Backend Developer',
+    'Firestore Security Rules Author',
+    'FIDE Rated Chess Player',
     'B.Tech CSE Student'
   ];
 
@@ -194,7 +194,7 @@
       knight.textContent = '♞';
       knight.style.cssText =
         'position:absolute;display:grid;place-items:center;font-size:clamp(18px,3.4vw,34px);' +
-        'color:#b98b12;text-shadow:0 0 3px rgba(255,255,255,.9), 0 0 14px rgba(24,28,60,.45);pointer-events:none;' +
+        'color:#b98b12;text-shadow:0 0 3px rgba(255,255,255,.95), 0 0 10px rgba(24,28,60,.55), 0 2px 0 rgba(24,28,60,.35);pointer-events:none;' +
         'transition:transform .55s cubic-bezier(.22,1,.36,1);z-index:3';
       boardGrid.style.position = 'relative';
       boardGrid.appendChild(knight);
