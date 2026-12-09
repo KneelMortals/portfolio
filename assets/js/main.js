@@ -63,70 +63,24 @@
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.14, rootMargin: '0px 0px -60px 0px' });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
 
     revealEls.forEach(function (el) { revealObserver.observe(el); });
-  }
-
-  /* ---------- Typewriter ---------- */
-  var typedEl = document.getElementById('typed');
-  var phrases = [
-    'Software Engineer · Flutter',
-    'Firebase Backend Developer',
-    'Firestore Security Rules Author',
-    'FIDE Rated Chess Player',
-    'B.Tech CSE Student'
-  ];
-
-  if (typedEl) {
-    if (reduced) {
-      typedEl.textContent = phrases[0];
-    } else {
-      var pIndex = 0;
-      var cIndex = 0;
-      var deleting = false;
-
-      function typeLoop() {
-        var current = phrases[pIndex];
-
-        if (!deleting) {
-          cIndex++;
-          typedEl.textContent = current.slice(0, cIndex);
-          if (cIndex === current.length) {
-            deleting = true;
-            return setTimeout(typeLoop, 1900);
-          }
-          return setTimeout(typeLoop, 78);
-        }
-
-        cIndex--;
-        typedEl.textContent = current.slice(0, cIndex);
-        if (cIndex === 0) {
-          deleting = false;
-          pIndex = (pIndex + 1) % phrases.length;
-          return setTimeout(typeLoop, 340);
-        }
-        return setTimeout(typeLoop, 42);
-      }
-      setTimeout(typeLoop, 500);
-    }
   }
 
   /* ---------- Animated counters ---------- */
   function animateCount(el) {
     var target = parseFloat(el.dataset.count);
-    var decimals = parseInt(el.dataset.decimal || '0', 10);
-    var duration = 1500;
+    var duration = 1400;
     var start = null;
 
     function step(ts) {
       if (start === null) start = ts;
       var progress = Math.min((ts - start) / duration, 1);
-      // easeOutExpo
       var eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-      el.textContent = (target * eased).toFixed(decimals);
+      el.textContent = String(Math.round(target * eased));
       if (progress < 1) requestAnimationFrame(step);
-      else el.textContent = target.toFixed(decimals);
+      else el.textContent = String(target);
     }
     requestAnimationFrame(step);
   }
@@ -134,10 +88,7 @@
   var counters = document.querySelectorAll('[data-count]');
   if (counters.length) {
     if (reduced || !('IntersectionObserver' in window)) {
-      counters.forEach(function (el) {
-        var d = parseInt(el.dataset.decimal || '0', 10);
-        el.textContent = parseFloat(el.dataset.count).toFixed(d);
-      });
+      counters.forEach(function (el) { el.textContent = el.dataset.count; });
     } else {
       var countObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
@@ -151,135 +102,101 @@
     }
   }
 
-  /* ---------- Rating rings ---------- */
-  var rings = document.querySelectorAll('.rating-card__ring');
-  function fillRing(el) {
-    var ring = el.querySelector('.ring__fg');
-    if (!ring) return;
-    var value = parseFloat(el.dataset.ring);
-    var max = parseFloat(el.dataset.max || '2000');
-    var circumference = 2 * Math.PI * 52;
-    var offset = circumference - (value / max) * circumference;
-    ring.style.strokeDasharray = circumference;
-    ring.style.strokeDashoffset = offset;
-  }
-  if (rings.length) {
-    if (reduced || !('IntersectionObserver' in window)) {
-      rings.forEach(fillRing);
-    } else {
-      var ringObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            fillRing(entry.target);
-            ringObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.4 });
-      rings.forEach(function (el) { ringObserver.observe(el); });
+  /* ---------- Rail: highlight the section in view ---------- */
+  var railLinks = Array.prototype.slice.call(document.querySelectorAll('.rail__index a'));
+  var railTargets = railLinks
+    .map(function (link) {
+      return document.querySelector(link.getAttribute('href'));
+    })
+    .filter(Boolean);
+
+  function updateRail() {
+    if (!railTargets.length) return;
+    var probe = window.scrollY + window.innerHeight * 0.32;
+    var activeIndex = 0;
+
+    railTargets.forEach(function (section, i) {
+      if (section.offsetTop <= probe) activeIndex = i;
+    });
+
+    // The last section wins when the page is scrolled to the bottom.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      activeIndex = railTargets.length - 1;
     }
-  }
 
-  /* ---------- Hero chess board ---------- */
-  var boardGrid = document.getElementById('boardGrid');
-  if (boardGrid) {
-    for (var i = 0; i < 64; i++) {
-      var cell = document.createElement('span');
-      boardGrid.appendChild(cell);
-    }
-    var cells = boardGrid.querySelectorAll('span');
-
-    if (!reduced) {
-      // A knight wandering the board, leaving a fading trail.
-      var knight = document.createElement('span');
-      knight.textContent = '♞';
-      knight.style.cssText =
-        'position:absolute;display:grid;place-items:center;font-size:clamp(18px,3.4vw,34px);' +
-        'color:#b98b12;text-shadow:0 0 3px rgba(255,255,255,.95), 0 0 10px rgba(24,28,60,.55), 0 2px 0 rgba(24,28,60,.35);pointer-events:none;' +
-        'transition:transform .55s cubic-bezier(.22,1,.36,1);z-index:3';
-      boardGrid.style.position = 'relative';
-      boardGrid.appendChild(knight);
-
-      var kr = 0, kc = 0;
-      var trail = [];
-      var moves = [
-        [1, 2], [2, 1], [2, -1], [1, -2],
-        [-1, -2], [-2, -1], [-2, 1], [-1, 2]
-      ];
-
-      function placeKnight() {
-        var size = boardGrid.clientWidth / 8;
-        knight.style.transform =
-          'translate(' + (kc * size + size / 2 - knight.offsetWidth / 2) + 'px,' +
-          (kr * size + size / 2 - knight.offsetHeight / 2) + 'px)';
-      }
-
-      function knightStep() {
-        var options = moves.filter(function (m) {
-          var r = kr + m[0], c = kc + m[1];
-          return r >= 0 && r < 8 && c >= 0 && c < 8;
-        });
-        if (!options.length) { kr = 3; kc = 3; }
-        else {
-          var pick = options[Math.floor(Math.random() * options.length)];
-          kr += pick[0];
-          kc += pick[1];
-        }
-
-        trail.forEach(function (t) { t.el.classList.remove('lit'); });
-        trail = trail.slice(-4);
-
-        var lit = cells[kr * 8 + kc];
-        if (lit) lit.classList.add('lit');
-        trail.push({ el: lit });
-
-        placeKnight();
-        setTimeout(knightStep, 900);
-      }
-
-      window.addEventListener('resize', placeKnight);
-      setTimeout(function () { placeKnight(); knightStep(); }, 400);
-    } else {
-      var litCell = cells[27];
-      if (litCell) litCell.classList.add('lit');
-    }
+    railLinks.forEach(function (link, i) {
+      link.classList.toggle('is-active', i === activeIndex);
+    });
   }
 
-  /* ---------- Live GitHub stats ---------- */
-  var strip = document.querySelector('.github-strip');
-  var REPO_COUNT = 'https://api.github.com/users/KneelMortals/repos?per_page=100';
+  if (railLinks.length) {
+    window.addEventListener('scroll', updateRail, { passive: true });
+    window.addEventListener('resize', updateRail);
+    updateRail();
+  }
 
-  if (strip && !reduced) {
-    fetch(REPO_COUNT)
+  /* ---------- Live commit feed (GitHub API) ---------- */
+  var feed = document.getElementById('commitFeed');
+  var feedNote = document.getElementById('commitNote');
+
+  var EVENTS_URL = 'https://api.github.com/users/KneelMortals/events/public?per_page=60';
+
+  if (feed) {
+    fetch(EVENTS_URL)
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (repos) {
-        if (!repos || !repos.length) return;
-        var totalStars = repos.reduce(function (sum, r) {
-          return sum + (r.stargazers_count || 0);
-        }, 0);
+      .then(function (events) {
+        if (!events || !events.length) return;
 
-        var numEl = strip.querySelector('.github-strip__num');
-        var labelEl = strip.querySelector('.github-strip__label');
-        if (!numEl || !labelEl) return;
+        var commits = [];
+        events.forEach(function (event) {
+          if (event.type !== 'PushEvent') return;
+          var payload = event.payload || {};
+          var list = payload.commits || [];
+          list.forEach(function (commit) {
+            commits.push({
+              repo: (payload.repo && payload.repo.name) || '',
+              msg: (commit.message || '').split('\n')[0],
+              date: (commit.author && commit.author.date) || event.created_at
+            });
+          });
+        });
 
-        numEl.textContent = String(repos.length);
-        labelEl.textContent = 'Public repositories';
+        if (!commits.length) return;
 
-        // Surface stars only when there is something worth showing.
-        if (totalStars > 0) {
-          var starItem = document.createElement('div');
-          starItem.className = 'github-strip__item';
-          var starNum = document.createElement('span');
-          starNum.className = 'github-strip__num';
-          starNum.textContent = String(totalStars);
-          var starLabel = document.createElement('span');
-          starLabel.className = 'github-strip__label';
-          starLabel.textContent = 'GitHub stars';
-          starItem.appendChild(starNum);
-          starItem.appendChild(starLabel);
-          strip.insertBefore(starItem, strip.querySelector('.github-strip__cta'));
-        }
+        // Newest first, then take the three most recent.
+        commits.sort(function (a, b) {
+          return new Date(b.date) - new Date(a.date);
+        });
+        commits = commits.slice(0, 3);
+
+        feed.innerHTML = '';
+        commits.forEach(function (c) {
+          var li = document.createElement('li');
+          li.className = 'activity__item';
+
+          var repo = document.createElement('span');
+          repo.className = 'activity__repo';
+          repo.textContent = c.repo.replace('KneelMortals/', '');
+
+          var msg = document.createElement('span');
+          msg.className = 'activity__msg';
+          msg.textContent = c.msg;
+
+          var date = document.createElement('span');
+          date.className = 'activity__date';
+          date.textContent = String(c.date).slice(0, 10);
+
+          li.appendChild(repo);
+          li.appendChild(msg);
+          li.appendChild(date);
+          feed.appendChild(li);
+        });
+
+        if (feedNote) feedNote.textContent = 'Live from the GitHub API';
       })
-      .catch(function () { /* offline: keep the static numbers */ });
+      .catch(function () {
+        if (feedNote) feedNote.textContent = 'Last pushed 2026-12-08';
+      });
   }
 
   /* ---------- Footer year ---------- */
@@ -298,9 +215,9 @@
       var navH = parseInt(
         getComputedStyle(document.documentElement).getPropertyValue('--nav-h'),
         10
-      ) || 76;
+      ) || 68;
 
-      var top = target.getBoundingClientRect().top + window.scrollY - navH - 12;
+      var top = target.getBoundingClientRect().top + window.scrollY - navH - 14;
       window.scrollTo({ top: top, behavior: reduced ? 'auto' : 'smooth' });
     });
   });

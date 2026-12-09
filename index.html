@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shaurya Pratap Rai — Software Engineer (Flutter + Firebase) & Rated Chess Player</title>
-<meta name="description" content="I build production mobile software end to end — Flutter clients, Cloud Functions backends and Firestore security rules — and play rated chess (FIDE 1598 rapid, 1631 blitz).">
+<title>Shaurya Pratap Rai — Software Engineer (Flutter + Firebase)</title>
+<meta name="description" content="Software engineer building production mobile software end to end: Flutter clients, TypeScript Cloud Functions backends, and Firestore security rules. Currently shipping StayServe, a student housing marketplace.">
 <meta name="author" content="Shaurya Pratap Rai">
-<meta name="theme-color" content="#f5f5f9">
+<meta name="theme-color" content="#f4f2ec">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Shaurya Pratap Rai — Software Engineer & Rated Chess Player">
-<meta property="og:description" content="Production Flutter + Firebase engineering, with rated chess on the side (FIDE 1598 rapid, 1631 blitz).">
+<meta property="og:title" content="Shaurya Pratap Rai — Software Engineer">
+<meta property="og:description" content="Flutter + Firebase engineer. I build mobile clients, server-side business logic and the security rules that connect them.">
 <meta property="og:url" content="https://kneelmortals.github.io/portfolio/">
 <meta property="og:image" content="https://kneelmortals.github.io/portfolio/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,713 +20,724 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-<!-- Ambient background -->
-<div class="aurora" aria-hidden="true">
-  <span class="aurora__blob aurora__blob--1"></span>
-  <span class="aurora__blob aurora__blob--2"></span>
-  <span class="aurora__blob aurora__blob--3"></span>
-</div>
-<div class="grid-overlay" aria-hidden="true"></div>
-<div class="noise" aria-hidden="true"></div>
-
-<!-- Scroll progress -->
+<div class="blueprint" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
 
-<!-- Navigation -->
+<!-- ============ LEFT GUTTER RAIL (desktop) ============ -->
+<aside class="rail" aria-label="Document index">
+  <a class="rail__sig" href="#top" aria-label="Shaurya Pratap Rai — back to top">
+    <span class="rail__sig-mark">SP</span>
+    <span class="rail__sig-text">Shaurya Pratap Rai</span>
+  </a>
+  <nav class="rail__index" aria-label="Section index">
+    <a href="#work" data-rail="work"><span>01</span>Work</a>
+    <a href="#stack" data-rail="stack"><span>02</span>Stack</a>
+    <a href="#practice" data-rail="practice"><span>03</span>Practice</a>
+    <a href="#background" data-rail="background"><span>04</span>Background</a>
+    <a href="#contact" data-rail="contact"><span>05</span>Contact</a>
+  </nav>
+  <p class="rail__meta">Document<br>SP-001<br>Rev. 2026.12</p>
+</aside>
+
+<!-- ============ TOP NAV ============ -->
 <header class="nav" id="nav">
   <a class="nav__brand" href="#top">
-    <span class="nav__knight" aria-hidden="true">&#9822;</span>
-    <span class="nav__name">Shaurya<span class="nav__dot">.</span></span>
+    <span class="nav__mark">SP</span>
+    <span class="nav__brandtext">Shaurya Pratap Rai<span class="nav__sep">/</span><em>Software Engineer</em></span>
   </a>
   <nav class="nav__links" id="navLinks" aria-label="Primary">
     <a href="#work">Work</a>
     <a href="#stack">Stack</a>
-    <a href="#about">About</a>
-    <a href="#chess">Chess</a>
+    <a href="#practice">Practice</a>
+    <a href="#background">Background</a>
     <a href="#contact">Contact</a>
   </nav>
-  <a class="btn btn--sm btn--primary nav__cta" href="https://github.com/KneelMortals" target="_blank" rel="noopener">
-    <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-    GitHub
+  <a class="nav__cta" href="assets/shaurya-pratap-rai-resume.pdf">
+    Resume
+    <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg>
   </a>
   <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
-    <span></span><span></span><span></span>
+    <span></span><span></span>
   </button>
 </header>
 
 <main id="top">
 
-<!-- ============ HERO ============ -->
+<!-- ============ MASTHEAD ============ -->
 <section class="hero">
-  <div class="hero__inner">
-    <div class="hero__copy">
-      <div class="hero__badge reveal">
-        <span class="pulse-dot"></span>
-        Software Engineer &middot; Flutter + Firebase &middot; Lucknow
-      </div>
+  <div class="hero__left">
+    <p class="hero__eyebrow reveal">
+      <span class="hero__eyebrow-dot"></span>
+      Available for internships and full-time roles
+    </p>
 
-      <h1 class="hero__title reveal" data-delay="1">
-        <span class="hero__name">Shaurya</span>
-        <span class="hero__name hero__name--alt">Pratap Rai</span>
-      </h1>
+    <h1 class="hero__name reveal" data-delay="1">
+      Shaurya<br><span class="hero__name-last">Pratap Rai</span>
+    </h1>
 
-      <p class="hero__role reveal" data-delay="2">
-        <span class="typed" id="typed"></span><span class="caret">_</span>
-      </p>
+    <p class="hero__role reveal" data-delay="2">
+      Software engineer. I build <strong>mobile clients</strong>, the
+      <strong>server-side logic</strong> behind them, and the
+      <strong>security rules</strong> that decide who may write what.
+    </p>
 
-      <p class="hero__desc reveal" data-delay="3">
-        I build and ship production software end to end — Flutter clients,
-        Cloud&nbsp;Functions backends, and the Firestore rules that keep the data
-        honest. Seven years of rated chess on the side:
-        <strong>1598 rapid</strong> and <strong>1631 blitz</strong> on the official FIDE list.
-      </p>
+    <p class="hero__lede reveal" data-delay="3">
+      Third-year Computer Science student at Babu Banarasi Das University,
+      Lucknow. I work end to end on production apps — the Flutter interface,
+      the Firebase backend that owns the money and the permissions, and the
+      tests that keep both honest. Right now I am shipping
+      <strong>StayServe</strong>, a student housing marketplace with live
+      bookings, UPI payments and an admin console.
+    </p>
 
-      <div class="hero__actions reveal" data-delay="4">
-        <a class="btn btn--primary" href="#work">
-          See what I built
-          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-        </a>
-        <a class="btn btn--ghost" href="https://github.com/KneelMortals" target="_blank" rel="noopener">
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          GitHub Profile
-        </a>
-        <a class="btn btn--ghost" href="#chess">Chess ratings</a>
-      </div>
-
-      <div class="hero__stats reveal" data-delay="5">
-        <div class="stat">
-          <span class="stat__num" data-count="159">0</span>
-          <span class="stat__label">Source files</span>
-        </div>
-        <div class="stat">
-          <span class="stat__num" data-count="36">0</span>
-          <span class="stat__label">Cloud Functions</span>
-        </div>
-        <div class="stat">
-          <span class="stat__num" data-count="13">0</span>
-          <span class="stat__label">Feature modules</span>
-        </div>
-        <div class="stat">
-          <span class="stat__num" data-count="1598">0</span>
-          <span class="stat__label">FIDE rapid</span>
-        </div>
-      </div>
+    <div class="hero__actions reveal" data-delay="4">
+      <a class="btn btn--ink" href="#work">
+        Read the work
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </a>
+      <a class="btn btn--line" href="assets/shaurya-pratap-rai-resume.pdf">
+        Résumé (PDF)
+      </a>
+      <a class="btn btn--line" href="https://github.com/KneelMortals" target="_blank" rel="noopener">
+        GitHub
+      </a>
     </div>
 
-    <div class="hero__visual reveal" data-delay="3">
-      <div class="hero__stack">
-        <div class="hero__panel" aria-hidden="true">
-          <span class="hero__panel-grid"></span>
-          <span class="hero__panel-glow"></span>
-        </div>
-        <figure class="hero__photo">
-          <img src="assets/img/profile.jpg" width="480" height="600"
-               alt="Shaurya Pratap Rai, software engineer and rated chess player from Lucknow">
-          <figcaption class="hero__photo-badge">
-            <span class="pulse-dot"></span> Shipping from Lucknow
-          </figcaption>
-        </figure>
-        <div class="hero__card">
-        <div class="hero__card-head">
-          <span class="dots"><i></i><i></i><i></i></span>
-          <span class="hero__card-title">build.log</span>
-        </div>
-        <pre class="code"><code><span class="c-p">$</span> <span class="c-s">flutter analyze</span>
-  <span class="c-c">No issues found in 159 files</span>
-<span class="c-p">$</span> <span class="c-s">firebase deploy --only functions</span>
-  <span class="c-c">✔ 36 functions deployed</span>
-<span class="c-p">$</span> <span class="c-s">curl ratings.fide.com/547039647</span>
-  <span class="c-c">rapid 1598 · blitz 1631</span></code></pre>
-        </div>
+    <dl class="spec reveal" data-delay="5">
+      <div class="spec__row">
+        <dt>Role</dt>
+        <dd>Software engineer — mobile & backend</dd>
+      </div>
+      <div class="spec__row">
+        <dt>Base</dt>
+        <dd>Lucknow, Uttar Pradesh, India</dd>
+      </div>
+      <div class="spec__row">
+        <dt>Graduating</dt>
+        <dd>B.Tech CSE, 2028 (currently 3rd year)</dd>
+      </div>
+      <div class="spec__row">
+        <dt>Open to</dt>
+        <dd>Internships now · full-time from 2028</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="hero__right">
+    <figure class="portrait reveal" data-delay="2">
+      <img src="assets/img/profile.jpg" width="480" height="600"
+           alt="Portrait of Shaurya Pratap Rai, software engineer based in Lucknow">
+      <figcaption>Document photo · SP-001</figcaption>
+    </figure>
+
+    <div class="schematic reveal" data-delay="3" role="img"
+         aria-label="System schematic: a Flutter client calls Cloud Functions, which own every write to Firestore, Storage and Authentication; a trust boundary stops clients from changing roles.">
+      <p class="schematic__caption">System sketch — StayServe</p>
+
+      <div class="schematic__node schematic__node--client">
+        <span class="schematic__label">01 · Client</span>
+        <span class="schematic__title">Flutter app</span>
+        <span class="schematic__meta">Dart · Riverpod · go_router</span>
+      </div>
+
+      <div class="schematic__gate">
+        <span class="schematic__gate-rule"></span>
+        <span class="schematic__gate-text">Trust boundary — clients cannot write the role field</span>
+        <span class="schematic__gate-rule"></span>
+      </div>
+
+      <div class="schematic__node schematic__node--server">
+        <span class="schematic__label">02 · Server</span>
+        <span class="schematic__title">36 Cloud Functions</span>
+        <span class="schematic__meta">Node 22 · TypeScript · idempotent writes</span>
+      </div>
+
+      <div class="schematic__connector" aria-hidden="true"></div>
+
+      <div class="schematic__node schematic__node--data">
+        <span class="schematic__label">03 · Data</span>
+        <span class="schematic__title">Firestore · Storage · Auth</span>
+        <span class="schematic__meta">1,227 lines of security rules</span>
       </div>
     </div>
   </div>
-
-  <a class="scroll-hint" href="#work" aria-label="Scroll to work">
-    <span class="scroll-hint__mouse"></span>
-    <span class="scroll-hint__text">scroll</span>
-  </a>
 </section>
 
-<!-- ============ CURRENTLY ============ -->
-<section class="now reveal" aria-label="Currently">
-  <span class="now__label">currently</span>
-  <div class="now__items">
-    <div class="now__item">
-      <span class="now__key">Studying</span>
-      <span class="now__val">B.Tech Computer Science, final year — Babu Banarasi Das University, Lucknow</span>
-    </div>
-    <div class="now__item">
-      <span class="now__key">Shipping</span>
-      <span class="now__val">StayServe — a student room marketplace running on Firebase</span>
-    </div>
-    <div class="now__item">
-      <span class="now__key">Sharpening</span>
-      <span class="now__val">Cloud Functions and Firestore rules at scale</span>
-    </div>
-    <div class="now__item">
-      <span class="now__key">Playing</span>
-      <span class="now__val">Rated rapid and blitz, preparing for the next ECA Open</span>
-    </div>
+<!-- ============ ACTIVITY STRIP ============ -->
+<section class="activity" aria-label="Recent activity">
+  <div class="activity__inner">
+    <p class="activity__label"><span class="pulse-dot"></span> Recent commits</p>
+    <ul class="activity__list" id="commitFeed">
+      <li class="activity__item">
+        <span class="activity__repo">StayServe</span>
+        <span class="activity__msg">Switch the rollouts of the second App Hosting backend off</span>
+        <span class="activity__date">2026-12-08</span>
+      </li>
+      <li class="activity__item">
+        <span class="activity__repo">StayServe</span>
+        <span class="activity__msg">Make the admin search reliable and message room owners from the room page</span>
+        <span class="activity__date">2026-12-07</span>
+      </li>
+      <li class="activity__item">
+        <span class="activity__repo">Chess-with-cmd-line</span>
+        <span class="activity__msg">Terminal client for the Lichess Board API</span>
+        <span class="activity__date">2026-12-07</span>
+      </li>
+    </ul>
+    <p class="activity__note" id="commitNote">Live from the GitHub API</p>
   </div>
 </section>
 
 <!-- ============ 01 / WORK ============ -->
 <section class="section" id="work">
   <div class="section__head reveal">
-    <span class="section__tag">01 / Work</span>
-    <h2 class="section__title">Things I built, and why they exist</h2>
-    <p class="section__lead">
-      A marketplace with real money moving through it, a terminal client that talks
-      to a live chess server, and this page. All three are public, readable and
-      runnable — I like code that explains itself.
-    </p>
-  </div>
-
-  <div class="projects">
-
-    <article class="project project--feature reveal">
-      <div class="project__body">
-        <div class="project__head">
-          <h3>StayServe</h3>
-          <span class="project__badge">Flutter &middot; Firebase</span>
-        </div>
-        <p class="project__desc">
-          A production student–room marketplace. Students search verified listings,
-          chat with owners, request bookings and pay by UPI; owners publish rooms
-          and raise invoices; admins verify payments and control the rollout.
-        </p>
-        <ul class="project__points">
-          <li><strong>13 feature modules</strong> — auth, listings, bookings, invoices, payments, messaging, reviews, admin, support and more</li>
-          <li><strong>36 Cloud Functions</strong> own every side effect, so the client never picks the payee or the amount</li>
-          <li><strong>Server-owned roles</strong> — Firestore rules deny every client write to the role field</li>
-          <li><strong>159 hand-written files</strong> across Dart and TypeScript, with no code generation</li>
-        </ul>
-        <div class="project__stats">
-          <div><span class="project__stat-num">13</span><span class="project__stat-label">Feature areas</span></div>
-          <div><span class="project__stat-num">36</span><span class="project__stat-label">Cloud Functions</span></div>
-          <div><span class="project__stat-num">2.7</span><span class="project__stat-label">MB of source</span></div>
-        </div>
-        <div class="project__tags">
-          <span>Flutter</span><span>Dart</span><span>Firebase</span><span>Firestore</span>
-          <span>Cloud Functions</span><span>TypeScript</span><span>Riverpod</span><span>go_router</span>
-        </div>
-        <div class="project__links">
-          <a class="btn btn--sm btn--ghost" href="https://github.com/KneelMortals/StayServe" target="_blank" rel="noopener">Source code</a>
-        </div>
-      </div>
-      <div class="project__visual">
-        <div class="phone phone--real">
-          <div class="phone__notch"></div>
-          <div class="phone__screen">
-            <img src="assets/img/stayserve-1.jpg" loading="lazy"
-                 alt="StayServe mobile app splash screen with the logo and tagline">
-          </div>
-        </div>
-        <img class="project__logo" src="assets/img/stayserve-logo.png" loading="lazy"
-             alt="StayServe logo">
-        <span class="project__glow"></span>
-      </div>
-    </article>
-
-    <div class="projects__grid">
-      <article class="project reveal">
-        <div class="project__icon project__icon--chess">&#9822;</div>
-        <div class="project__head">
-          <h3>Chess with Cmd Line</h3>
-          <span class="project__badge">Python</span>
-        </div>
-        <p class="project__desc">
-          A text-only Lichess terminal client. Real human matchmaking, direct
-          challenges by username, SAN and UCI move entry, live clocks and
-          draw/resign/abort — with the token kept in the OS secret store.
-        </p>
-        <pre class="project__term"><code><span class="c-p">$</span> <span class="c-s">chess --user shaurya</span>
-  <span class="c-c">opponent: kneel_mortals</span>
-  <span class="c-c">clocks: 5+0 · your move</span></code></pre>
-        <ul class="project__points">
-          <li>Official Lichess Board API over NDJSON, with auto-reconnect</li>
-          <li>macOS Keychain, Windows Credential Manager, or a 0600 file</li>
-          <li>The local position is rebuilt from the server move list, never trusted</li>
-        </ul>
-        <div class="project__tags">
-          <span>Python</span><span>aiohttp</span><span>python-chess</span><span>asyncio</span>
-        </div>
-        <div class="project__links">
-          <a class="btn btn--sm btn--ghost" href="https://github.com/KneelMortals/Chess-with-cmd-line" target="_blank" rel="noopener">Source code</a>
-        </div>
-      </article>
-
-      <article class="project reveal" data-delay="1">
-        <div class="project__icon project__icon--java">&#9749;</div>
-        <div class="project__head">
-          <h3>A Normal Calculator</h3>
-          <span class="project__badge">Java</span>
-        </div>
-        <p class="project__desc">
-          A command-line expression evaluator that honours real operator
-          precedence instead of naive left-to-right arithmetic.
-        </p>
-        <pre class="project__term"><code><span class="c-p">$</span> <span class="c-s">calc "2 + 3 * 4"</span>
-  <span class="c-c">14</span></code></pre>
-        <ul class="project__points">
-          <li>Two-stack shunting-yard algorithm with per-operator priorities</li>
-          <li>Correct BODMAS evaluation for multi-term expressions</li>
-          <li>Clean separation between the evaluator and the CLI front end</li>
-        </ul>
-        <div class="project__tags">
-          <span>Java</span><span>Stack</span><span>CLI</span>
-        </div>
-        <div class="project__links">
-          <a class="btn btn--sm btn--ghost" href="https://github.com/KneelMortals/A-Normal-Calculator" target="_blank" rel="noopener">Source code</a>
-        </div>
-      </article>
-
-      <article class="project reveal" data-delay="2">
-        <div class="project__icon project__icon--site">&#9635;</div>
-        <div class="project__head">
-          <h3>This site</h3>
-          <span class="project__badge">HTML &middot; CSS &middot; JS</span>
-        </div>
-        <p class="project__desc">
-          The page you are reading. Hand-written HTML, CSS and JavaScript — no
-          framework, no build step, no analytics — deployed straight from the
-          repository root on GitHub Pages.
-        </p>
-        <ul class="project__points">
-          <li>One stylesheet, one script, zero dependencies</li>
-          <li>The board, the rating rings and the counters are drawn by hand</li>
-          <li>Every rating on this page is pulled from a public API and can be re-checked</li>
-        </ul>
-        <div class="project__tags">
-          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span>
-        </div>
-        <div class="project__links">
-          <a class="btn btn--sm btn--ghost" href="https://github.com/KneelMortals/portfolio" target="_blank" rel="noopener">Source code</a>
-        </div>
-      </article>
+    <span class="section__num">01</span>
+    <div class="section__headtext">
+      <h2 class="section__title">Work</h2>
+      <p class="section__lead">
+        Three pieces of software I wrote from an empty folder to something
+        people actually use. Every number below is taken from the repository,
+        not from a pitch deck.
+      </p>
     </div>
   </div>
+
+  <!-- ---------- 01.1 StayServe ---------- -->
+  <article class="entry entry--wide reveal">
+    <div class="entry__head">
+      <span class="entry__index">01.1</span>
+      <div class="entry__titleline">
+        <h3>StayServe</h3>
+        <span class="entry__badge">Production</span>
+      </div>
+      <p class="entry__role">Solo developer — client, backend, security rules, CI</p>
+    </div>
+
+    <div class="entry__grid">
+      <div class="entry__body">
+        <h4 class="entry__sub">What it is</h4>
+        <p>
+          A marketplace where students find rooms and room owners list them.
+          Students browse verified listings, message an owner, request a
+          booking and pay the platform fee by UPI. Owners publish rooms and
+          settle invoices. Admins verify submitted payments, manage users and
+          decide which city the app opens in next.
+        </p>
+
+        <h4 class="entry__sub">How it is built</h4>
+        <ul class="entry__list">
+          <li><strong>Client</strong> — Flutter with Riverpod for state and go_router for navigation; hand-written models, no code generation.</li>
+          <li><strong>Backend</strong> — 36 Cloud Functions on Node 22 in TypeScript. Every side effect (bookings, invoices, notifications, OTP, role claims) runs server-side.</li>
+          <li><strong>Security</strong> — 1,227 lines of Firestore rules and 133 of Storage rules. The role field is server-owned: no client write can grant it.</li>
+          <li><strong>Payments</strong> — the UPI intent is built on the server, so the client can never choose the payee or the amount.</li>
+          <li><strong>Release</strong> — split APKs per ABI for direct installs and an Android App Bundle for Play, because a universal APK breaks the 40 MB per-device limit.</li>
+        </ul>
+
+        <div class="entry__links">
+          <a class="btn btn--ink btn--sm" href="https://github.com/KneelMortals/StayServe" target="_blank" rel="noopener">Source code</a>
+          <span class="entry__linknote">Dart + TypeScript · MIT-friendly repo · CI on every push</span>
+        </div>
+      </div>
+
+      <aside class="entry__side">
+        <div class="metrics">
+          <div class="metric">
+            <span class="metric__num" data-count="159">0</span>
+            <span class="metric__label">Source files</span>
+          </div>
+          <div class="metric">
+            <span class="metric__num" data-count="36">0</span>
+            <span class="metric__label">Cloud Functions</span>
+          </div>
+          <div class="metric">
+            <span class="metric__num" data-count="74">0</span>
+            <span class="metric__label">Test files</span>
+          </div>
+          <div class="metric">
+            <span class="metric__num" data-count="13">0</span>
+            <span class="metric__label">Feature modules</span>
+          </div>
+        </div>
+
+        <div class="filetree" aria-label="Repository layout">
+          <p class="filetree__title">Repository</p>
+          <ul class="filetree__list">
+            <li><span class="filetree__dir">lib/features</span><span class="filetree__note">13 modules</span></li>
+            <li><span class="filetree__dir">functions/src</span><span class="filetree__note">36 functions</span></li>
+            <li><span class="filetree__dir">firestore.rules</span><span class="filetree__note">1,227 lines</span></li>
+            <li><span class="filetree__dir">storage.rules</span><span class="filetree__note">133 lines</span></li>
+            <li><span class="filetree__dir">test/</span><span class="filetree__note">74 test files</span></li>
+          </ul>
+        </div>
+
+        <figure class="shot shot--app">
+          <img src="assets/img/stayserve-1.jpg" loading="lazy"
+               alt="StayServe mobile application splash screen">
+          <figcaption>StayServe on Android</figcaption>
+        </figure>
+      </aside>
+    </div>
+  </article>
+
+  <!-- ---------- 01.2 Chess with Cmd Line ---------- -->
+  <article class="entry reveal">
+    <div class="entry__head">
+      <span class="entry__index">01.2</span>
+      <div class="entry__titleline">
+        <h3>Chess with Cmd Line</h3>
+        <span class="entry__badge entry__badge--open">Open source</span>
+      </div>
+      <p class="entry__role">Python 3.11+ · asyncio · aiohttp · python-chess · MIT</p>
+    </div>
+
+    <div class="entry__grid entry__grid--single">
+      <div class="entry__body">
+        <h4 class="entry__sub">What it is</h4>
+        <p>
+          A text-only client for the official Lichess Board API. It creates
+          real-time seeks and direct challenges, streams the game state over
+          NDJSON, and keeps the position correct by rebuilding it from the
+          server's move list rather than trusting the client. The access
+          token is stored in the operating system secret store — macOS
+          Keychain, Windows Credential Manager, or a 0600 file — and never in
+          the repository.
+        </p>
+
+        <ul class="entry__list entry__list--tight">
+          <li>One-time token setup, then never asked again; <code>chess</code> installs as a normal command.</li>
+          <li>SAN and UCI move entry, including castling, en passant and every promotion.</li>
+          <li>Non-blocking terminal input — the opponent's moves keep arriving while you type.</li>
+          <li>Explicit handling for HTTP 400, 401, 403, 404 and 429, with auto-reconnect and resynchronisation.</li>
+        </ul>
+
+        <pre class="code"><code><span class="c-p">$</span> <span class="c-s">chess --user shaurya</span>
+  <span class="c-c">seeking 5+0 · opponent: kneel_mortals</span>
+  <span class="c-c">your move — e4</span></code></pre>
+
+        <div class="entry__links">
+          <a class="btn btn--ink btn--sm" href="https://github.com/KneelMortals/Chess-with-cmd-line" target="_blank" rel="noopener">Source code</a>
+          <span class="entry__linknote">3,751 lines across 10 modules · runs on macOS, Linux, Windows</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ---------- 01.3 A Normal Calculator ---------- -->
+  <article class="entry reveal">
+    <div class="entry__head">
+      <span class="entry__index">01.3</span>
+      <div class="entry__titleline">
+        <h3>A Normal Calculator</h3>
+        <span class="entry__badge entry__badge--open">Open source</span>
+      </div>
+      <p class="entry__role">Java · command line</p>
+    </div>
+
+    <div class="entry__grid entry__grid--single">
+      <div class="entry__body">
+        <h4 class="entry__sub">What it is</h4>
+        <p>
+          A small command-line expression evaluator written to get operator
+          precedence right instead of evaluating left to right. It uses the
+          two-stack shunting-yard algorithm with per-operator priorities, and
+          keeps the evaluator separate from the CLI front end so the parsing
+          logic can be tested on its own.
+        </p>
+
+        <pre class="code"><code><span class="c-p">$</span> <span class="c-s">java -jar calculator.jar "2 + 3 * 4"</span>
+  <span class="c-n">14</span>   <span class="c-c">// not 20 — precedence respected</span></code></pre>
+
+        <div class="entry__links">
+          <a class="btn btn--ink btn--sm" href="https://github.com/KneelMortals/A-Normal-Calculator" target="_blank" rel="noopener">Source code</a>
+          <span class="entry__linknote">Two source files · clean evaluator / CLI separation</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ---------- 01.4 Also built ---------- -->
+  <article class="entry entry--slim reveal">
+    <div class="entry__head">
+      <span class="entry__index">01.4</span>
+      <div class="entry__titleline">
+        <h3>Also built</h3>
+      </div>
+    </div>
+    <div class="also">
+      <div class="also__item">
+        <h4>This site</h4>
+        <p>Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics. Deployed from the repository root on GitHub Pages.</p>
+        <a class="textlink" href="https://github.com/KneelMortals/portfolio" target="_blank" rel="noopener">Repository ↗</a>
+      </div>
+      <div class="also__item">
+        <h4>GitHub profile</h4>
+        <p>Configuration repository for my GitHub profile — README, theme and pinned repositories.</p>
+        <a class="textlink" href="https://github.com/KneelMortals/KneelMortals" target="_blank" rel="noopener">Repository ↗</a>
+      </div>
+      <div class="also__item">
+        <h4>Course practice</h4>
+        <p>Daily exercises kept outside the main repositories: C++, Kotlin, SQL, JavaScript and Flutter fundamentals.</p>
+        <a class="textlink" href="https://github.com/KneelMortals?tab=repositories" target="_blank" rel="noopener">All repositories ↗</a>
+      </div>
+    </div>
+  </article>
 </section>
 
 <!-- ============ 02 / STACK ============ -->
 <section class="section" id="stack">
   <div class="section__head reveal">
-    <span class="section__tag">02 / Stack</span>
-    <h2 class="section__title">Tools I reach for</h2>
-    <p class="section__lead">
-      Pulled from the language breakdown of my public repositories — the tools I
-      actually use, not the ones I have only read about.
-    </p>
+    <span class="section__num">02</span>
+    <div class="section__headtext">
+      <h2 class="section__title">Stack</h2>
+      <p class="section__lead">
+        The tools I actually use in production, grouped by the job they do —
+        not a logo wall.
+      </p>
+    </div>
   </div>
 
   <div class="stack reveal">
-    <div class="stack__group">
-      <h4>Languages</h4>
-      <div class="stack__items">
-        <span class="tag tag--dart">Dart</span>
-        <span class="tag tag--py">Python</span>
-        <span class="tag tag--ts">TypeScript</span>
-        <span class="tag tag--js">JavaScript</span>
-        <span class="tag tag--java">Java</span>
-        <span class="tag tag--shell">Shell</span>
-      </div>
-    </div>
-    <div class="stack__group">
-      <h4>Frameworks & services</h4>
-      <div class="stack__items">
-        <span class="tag">Flutter</span>
-        <span class="tag">Firebase</span>
-        <span class="tag">Cloud Firestore</span>
-        <span class="tag">Cloud Functions</span>
-        <span class="tag">Riverpod</span>
-        <span class="tag">go_router</span>
-        <span class="tag">asyncio</span>
-        <span class="tag">aiohttp</span>
-        <span class="tag">python-chess</span>
-      </div>
-    </div>
-    <div class="stack__group">
-      <h4>Practice & tooling</h4>
-      <div class="stack__items">
-        <span class="tag">Git</span>
-        <span class="tag">GitHub Actions</span>
-        <span class="tag">Firestore Security Rules</span>
-        <span class="tag">Firebase Emulator</span>
-        <span class="tag">Node.js</span>
-        <span class="tag">HTML</span>
-        <span class="tag">CSS</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="github-strip reveal">
-    <div class="github-strip__item">
-      <span class="github-strip__num">5</span>
-      <span class="github-strip__label">Public repositories</span>
-    </div>
-    <div class="github-strip__item">
-      <span class="github-strip__num">159</span>
-      <span class="github-strip__label">Dart & TypeScript files</span>
-    </div>
-    <div class="github-strip__item">
-      <span class="github-strip__num">2024</span>
-      <span class="github-strip__label">Joined GitHub</span>
-    </div>
-    <a class="github-strip__cta" href="https://github.com/KneelMortals?tab=repositories" target="_blank" rel="noopener">
-      Browse all repositories
-      <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 13 13 7M8 7h5v5"/></svg>
-    </a>
-  </div>
-</section>
-
-<!-- ============ 03 / ABOUT ============ -->
-<section class="section" id="about">
-  <div class="section__head reveal">
-    <span class="section__tag">03 / About</span>
-    <h2 class="section__title">How I work, and why</h2>
-    <p class="section__lead">
-      Three years into a computer science degree, a year of production Firebase
-      work, and seven years of rated chess. The two halves keep feeding each other.
-    </p>
-  </div>
-
-  <div class="bento">
-    <article class="tile tile--wide tile--accent reveal">
-      <div class="tile__icon">&#9635;</div>
-      <h3>Engineer</h3>
-      <p>
-        I write software that has to survive real users: a marketplace with money
-        moving through it, a terminal client for a live chess server, and the
-        security model that ties them together. I care about the parts most demos
-        skip — server-owned roles, idempotent writes, UPI intents a client cannot
-        forge.
-      </p>
-      <ul class="chips">
-        <li>Backend</li><li>Security rules</li><li>Payments</li><li>Mobile</li>
+    <div class="stack__col">
+      <h3 class="stack__heading">Mobile</h3>
+      <ul class="stack__list">
+        <li><span class="stack__name">Flutter</span><span class="stack__use">Cross-platform client, release builds</span></li>
+        <li><span class="stack__name">Dart</span><span class="stack__use">App logic, state, models</span></li>
+        <li><span class="stack__name">Riverpod</span><span class="stack__use">State management</span></li>
+        <li><span class="stack__name">go_router</span><span class="stack__use">Navigation and deep links</span></li>
+        <li><span class="stack__name">intl · fl_chart</span><span class="stack__use">Formatting and charts</span></li>
       </ul>
-    </article>
-
-    <article class="tile reveal" data-delay="1">
-      <div class="tile__icon">&#127891;</div>
-      <h3>Education</h3>
-      <p>
-        B.Tech Computer Science at Babu Banarasi Das University, Lucknow. The
-        coursework in data structures, DBMS, operating systems and networks is
-        why I reach for a rules engine instead of trusting a client.
-      </p>
-    </article>
-
-    <article class="tile reveal" data-delay="2">
-      <div class="tile__icon">&#128279;</div>
-      <h3>Open source</h3>
-      <p>
-        Five public repositories, all mine: a Flutter marketplace, a Python
-        Lichess client, a Java expression evaluator, this site, and the config
-        behind my profile. Every one of them builds.
-      </p>
-    </article>
-
-    <article class="tile tile--code reveal" data-delay="3">
-      <div class="tile__icon">&#9002;</div>
-      <h3>How I work</h3>
-      <p>
-        Small commits, explicit models, and edge cases written down before they
-        surprise me.
-      </p>
-      <div class="tile__terminal">
-        <span class="c-p">$</span> <span class="c-s">how-i-work</span>
-        <br><span class="c-c">read the rules → write the model</span>
-        <br><span class="c-c">→ test the edge case → ship</span>
-      </div>
-    </article>
-
-    <article class="tile tile--wide reveal" data-delay="4">
-      <div class="tile__icon">&#9822;</div>
-      <h3>One method, two boards</h3>
-      <p>
-        Chess is the same discipline in a different medium: decide what matters,
-        calculate the consequences, keep the position simple, and prepare before
-        the clock starts.
-      </p>
-      <div class="duality">
-        <div class="duality__row">
-          <span class="duality__chess">Opening preparation</span>
-          <span class="duality__arrow" aria-hidden="true">→</span>
-          <span class="duality__code">Choosing the architecture before the first commit</span>
-        </div>
-        <div class="duality__row">
-          <span class="duality__chess">Calculation</span>
-          <span class="duality__arrow" aria-hidden="true">→</span>
-          <span class="duality__code">Tracing state through a request</span>
-        </div>
-        <div class="duality__row">
-          <span class="duality__chess">Endgame technique</span>
-          <span class="duality__arrow" aria-hidden="true">→</span>
-          <span class="duality__code">Debugging: few pieces, exact moves</span>
-        </div>
-        <div class="duality__row">
-          <span class="duality__chess">Tournament preparation</span>
-          <span class="duality__arrow" aria-hidden="true">→</span>
-          <span class="duality__code">Release readiness and rehearsals</span>
-        </div>
-        <div class="duality__row">
-          <span class="duality__chess">Time management</span>
-          <span class="duality__arrow" aria-hidden="true">→</span>
-          <span class="duality__code">Scope, estimates, and knowing when to stop</span>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- ============ 04 / CHESS ============ -->
-<section class="section" id="chess">
-  <div class="section__head reveal">
-    <span class="section__tag">04 / Chess</span>
-    <h2 class="section__title">After hours, on the board</h2>
-    <p class="section__lead">
-      Rated play on the side — verified against the official FIDE list, plus online
-      play on Chess.com. The board below is live: the knight moves on its own.
-    </p>
-  </div>
-
-  <div class="chess__stage reveal">
-    <div class="chess-board" aria-hidden="true">
-      <div class="chess-board__grid" id="boardGrid"></div>
-      <div class="chess-board__glow"></div>
     </div>
-    <div class="chess__stage-copy">
-      <h3>How I train</h3>
-      <p>
-        Repertoire before theory, pattern recognition before calculation, and the
-        engine only after I have a candidate line. Seven years of rated events,
-        most of them spent on the parts of the game that do not show up in a
-        trophy photo.
-      </p>
-      <ul class="chips">
-        <li>Rapid 1598</li><li>Blitz 1631</li><li>Peak 1632 / 1661</li>
+
+    <div class="stack__col">
+      <h3 class="stack__heading">Backend & data</h3>
+      <ul class="stack__list">
+        <li><span class="stack__name">Cloud Functions</span><span class="stack__use">Node 22, TypeScript</span></li>
+        <li><span class="stack__name">Cloud Firestore</span><span class="stack__use">26 collections, composite indexes</span></li>
+        <li><span class="stack__name">Auth · App Check</span><span class="stack__use">Identity and app attestation</span></li>
+        <li><span class="stack__name">Cloud Storage</span><span class="stack__use">Room photos and documents</span></li>
+        <li><span class="stack__name">Messaging</span><span class="stack__use">Push notifications</span></li>
+      </ul>
+    </div>
+
+    <div class="stack__col">
+      <h3 class="stack__heading">Security & quality</h3>
+      <ul class="stack__list">
+        <li><span class="stack__name">Firestore Rules</span><span class="stack__use">Server-owned roles and writes</span></li>
+        <li><span class="stack__name">Firebase Emulator</span><span class="stack__use">Rules test suite in CI</span></li>
+        <li><span class="stack__name">GitHub Actions</span><span class="stack__use">Pinned actions, analysis and tests</span></li>
+        <li><span class="stack__name">flutter_test</span><span class="stack__use">Widget, unit and integration tests</span></li>
+        <li><span class="stack__name">App Check</span><span class="stack__use">Request attestation</span></li>
+      </ul>
+    </div>
+
+    <div class="stack__col">
+      <h3 class="stack__heading">Elsewhere</h3>
+      <ul class="stack__list">
+        <li><span class="stack__name">Python</span><span class="stack__use">asyncio, aiohttp, python-chess</span></li>
+        <li><span class="stack__name">Java</span><span class="stack__use">Expression parsing</span></li>
+        <li><span class="stack__name">JavaScript</span><span class="stack__use">This site's behaviour layer</span></li>
+        <li><span class="stack__name">SQL</span><span class="stack__use">Relational fundamentals</span></li>
+        <li><span class="stack__name">Git</span><span class="stack__use">Branch discipline, small commits</span></li>
       </ul>
     </div>
   </div>
 
-  <div class="ratings-grid">
-    <div class="rating-card reveal">
-      <div class="rating-card__ring" data-ring="1598" data-max="2000">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <circle class="ring__bg" cx="60" cy="60" r="52"></circle>
-          <circle class="ring__fg" cx="60" cy="60" r="52"></circle>
-        </svg>
-        <span class="rating-card__num">1598</span>
-      </div>
-      <h3>Rapid</h3>
-      <p>Peak <strong>1632</strong></p>
-      <span class="rating-card__tag">FIDE Rapid</span>
-    </div>
+  <div class="factbar reveal">
+    <div class="factbar__item"><span class="factbar__num">66.8k</span><span class="factbar__label">Lines of Dart & TypeScript written by hand</span></div>
+    <div class="factbar__item"><span class="factbar__num">5</span><span class="factbar__label">Public repositories</span></div>
+    <div class="factbar__item"><span class="factbar__num">2024</span><span class="factbar__label">Joined GitHub</span></div>
+    <div class="factbar__item"><span class="factbar__num">2.7 MB</span><span class="factbar__label">Source in StayServe alone</span></div>
+  </div>
+</section>
 
-    <div class="rating-card reveal" data-delay="1">
-      <div class="rating-card__ring" data-ring="1631" data-max="2000">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <circle class="ring__bg" cx="60" cy="60" r="52"></circle>
-          <circle class="ring__fg" cx="60" cy="60" r="52"></circle>
-        </svg>
-        <span class="rating-card__num">1631</span>
-      </div>
-      <h3>Blitz</h3>
-      <p>Peak <strong>1661</strong></p>
-      <span class="rating-card__tag">FIDE Blitz</span>
-    </div>
-
-    <div class="rating-card rating-card--plain reveal" data-delay="2">
-      <div class="rating-card__plain">
-        <span class="rating-card__big">547039647</span>
-        <span class="rating-card__label">FIDE ID</span>
-      </div>
-      <h3>Official profile</h3>
-      <p>Federation: India &middot; B-Year 2007 &middot; 23 rated games</p>
-      <a class="link-arrow" href="https://ratings.fide.com/profile/547039647" target="_blank" rel="noopener">
-        View on FIDE
-        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 13 13 7M8 7h5v5"/></svg>
-      </a>
-    </div>
-
-    <div class="rating-card rating-card--plain reveal" data-delay="3">
-      <div class="rating-card__plain">
-        <span class="rating-card__big">1909</span>
-        <span class="rating-card__label">Chess.com Rapid</span>
-      </div>
-      <h3>Online play</h3>
-      <p>1709 Blitz &middot; 3049 Tactics &middot; 3475 games</p>
-      <a class="link-arrow" href="https://www.chess.com/member/chess_sniffer" target="_blank" rel="noopener">
-        View on Chess.com
-        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 13 13 7M8 7h5v5"/></svg>
-      </a>
+<!-- ============ 03 / PRACTICE ============ -->
+<section class="section" id="practice">
+  <div class="section__head reveal">
+    <span class="section__num">03</span>
+    <div class="section__headtext">
+      <h2 class="section__title">Practice</h2>
+      <p class="section__lead">
+        The engineering decisions I keep making, and the reason behind each
+        one. This is the part of the job that never fits on a feature list.
+      </p>
     </div>
   </div>
 
-  <div class="strengths reveal">
-    <div class="strength">
-      <h4>Opening preparation</h4>
-      <p>Repertoire per side, only the moves I actually need, and the positions I want to reach.</p>
-    </div>
-    <div class="strength">
-      <h4>Tactics & calculation</h4>
-      <p>Pattern recognition first, then the candidate moves — and an engine only to check the line I found.</p>
-    </div>
-    <div class="strength">
-      <h4>Endgames</h4>
-      <p>King and pawn, rook endings, conversion — where the result is decided and most games are actually won.</p>
+  <ol class="principles reveal">
+    <li class="principle">
+      <span class="principle__num">P1</span>
+      <div class="principle__body">
+        <h3>The server owns the truth</h3>
+        <p>
+          Role and account state live in a custom claim and a server-written
+          profile, and the rules reject every client write to them. A user
+          cannot promote themselves, because the only code allowed to set
+          <code>role</code> is the server.
+        </p>
+      </div>
+    </li>
+    <li class="principle">
+      <span class="principle__num">P2</span>
+      <div class="principle__body">
+        <h3>Money never touches the client</h3>
+        <p>
+          The UPI intent is assembled server-side, so the client can neither
+          pick the payee nor change the amount. The app opens an intent; it
+          cannot forge one.
+        </p>
+      </div>
+    </li>
+    <li class="principle">
+      <span class="principle__num">P3</span>
+      <div class="principle__body">
+        <h3>Rules are code, so they are tested</h3>
+        <p>
+          Firestore and Storage rules run in the emulator inside CI, which
+          turns a permission model into something CI can fail on instead of
+          something a user discovers.
+        </p>
+      </div>
+    </li>
+    <li class="principle">
+      <span class="principle__num">P4</span>
+      <div class="principle__body">
+        <h3>Pin the exact dependency</h3>
+        <p>
+          CI actions are pinned to commit hashes rather than tags, and the
+          FlutterFire packages are pinned as one matched set — mixing release
+          versions breaks every Firebase call at runtime, not at compile
+          time.
+        </p>
+      </div>
+    </li>
+    <li class="principle">
+      <span class="principle__num">P5</span>
+      <div class="principle__body">
+        <h3>Test the edge, not the happy path</h3>
+        <p>
+          Malformed financial documents, a role change racing a batch write,
+          a notification tapped after logout, a session that has to survive
+          a cold start. Those are the tests that earn their keep.
+        </p>
+      </div>
+    </li>
+    <li class="principle">
+      <span class="principle__num">P6</span>
+      <div class="principle__body">
+        <h3>Ship an artifact that fits the platform</h3>
+        <p>
+          One APK per ABI for direct installs, an App Bundle for Play. The
+          universal APK looked simpler and broke the 40 MB per-device
+          delivery limit on real phones.
+        </p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ 04 / BACKGROUND ============ -->
+<section class="section" id="background">
+  <div class="section__head reveal">
+    <span class="section__num">04</span>
+    <div class="section__headtext">
+      <h2 class="section__title">Background</h2>
+      <p class="section__lead">
+        Education, dates and milestones — the parts a CV needs to be
+        checkable rather than impressive.
+      </p>
     </div>
   </div>
 
-  <div class="sheet reveal">
-    <div class="sheet__head">
-      <span>#</span><span>Event</span><span>Result</span><span>Details</span>
+  <div class="timeline reveal">
+    <div class="timeline__row">
+      <span class="timeline__year">2024</span>
+      <div class="timeline__what">
+        <h3>B.Tech, Computer Science & Engineering</h3>
+        <p>Babu Banarasi Das University, Lucknow. Four-year programme, currently in the third year. Coursework across data structures, DBMS, operating systems, computer networks, automata theory and computer graphics.</p>
+      </div>
     </div>
-    <div class="sheet__row">
-      <span class="sheet__no">01</span>
-      <span class="sheet__event">ECA Open International</span>
-      <span class="sheet__result">Rated</span>
-      <span class="sheet__detail">Rapid &middot; FIDE Rated &middot; International</span>
+    <div class="timeline__row">
+      <span class="timeline__year">2024</span>
+      <div class="timeline__what">
+        <h3>CBSE Senior School Certificate</h3>
+        <p>Scored 62.60% in Class XII (2024), with Physics 67, Chemistry 51 and Mathematics 57.</p>
+      </div>
     </div>
-    <div class="sheet__row">
-      <span class="sheet__no">02</span>
-      <span class="sheet__event">Skillcraft International Open</span>
-      <span class="sheet__result">2nd</span>
-      <span class="sheet__detail">Classical &middot; FIDE Rated &middot; 2025</span>
+    <div class="timeline__row">
+      <span class="timeline__year">2024</span>
+      <div class="timeline__what">
+        <h3>UP State OTR Scholarship</h3>
+        <p>Scholarship and fee reimbursement for the 2024–25 session, with ₹1,25,000 approved for the programme year.</p>
+      </div>
     </div>
-    <div class="sheet__row">
-      <span class="sheet__no">03</span>
-      <span class="sheet__event">Maharathi International Open</span>
-      <span class="sheet__result">3rd</span>
-      <span class="sheet__detail">Blitz &middot; FIDE Rated &middot; 2026</span>
+    <div class="timeline__row">
+      <span class="timeline__year">2026</span>
+      <div class="timeline__what">
+        <h3>StayServe goes live</h3>
+        <p>The student housing marketplace ships with bookings, UPI fee collection, owner invoicing and an admin console for verifying payments and managing rollout areas.</p>
+      </div>
     </div>
-    <div class="sheet__row">
-      <span class="sheet__no">04</span>
-      <span class="sheet__event">Bareilly Rapid Open</span>
-      <span class="sheet__result">3rd</span>
-      <span class="sheet__detail">UP Future GM Series, Vol. 2 &middot; 2026</span>
+    <div class="timeline__row">
+      <span class="timeline__year">2026</span>
+      <div class="timeline__what">
+        <h3>Open source releases</h3>
+        <p>Chess with Cmd Line (Lichess terminal client, MIT) and A Normal Calculator (Java expression evaluator) are published alongside this site.</p>
+      </div>
     </div>
-    <div class="sheet__row">
-      <span class="sheet__no">05</span>
-      <span class="sheet__event">IIT Kanpur Chess Tournament</span>
-      <span class="sheet__result">Bronze</span>
-      <span class="sheet__detail">Campus event</span>
+    <div class="timeline__row">
+      <span class="timeline__year">2026–27</span>
+      <div class="timeline__what">
+        <h3>Minor project — AI crop recommendation</h3>
+        <p>A university minor project at BBDU: recommending crops from soil nutrients and weather conditions, in place of guesswork. Concept and development in progress.</p>
+      </div>
     </div>
-    <p class="sheet__foot">
-      Rating periods on the official FIDE calculation card show 23 rated games since
-      June 2025 — 17 rapid, 12 blitz on overlapping periods.
-    </p>
-  </div>
-
-  <div class="gallery reveal">
-    <div class="gallery__head">
-      <h3>On the board</h3>
-      <p>Rated events, podium finishes and tournament moments.</p>
-    </div>
-    <div class="gallery__grid">
-      <figure class="shot">
-        <img src="assets/img/chess-bbdu.jpg" loading="lazy"
-             alt="Shaurya holding a trophy and certificate at the BBDU chess festival">
-        <figcaption><strong>BBDU Fest</strong><span>Trophy & certificate</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="assets/img/chess-tournament.jpg" loading="lazy"
-             alt="Medal and trophy from a rated tournament podium finish">
-        <figcaption><strong>3rd place</strong><span>Rated open</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="assets/img/chess-iitk-board.jpg" loading="lazy"
-             alt="Shaurya analysing a position on the board at an IIT Kanpur tournament">
-        <figcaption><strong>IIT Kanpur</strong><span>On the board</span></figcaption>
-      </figure>
+    <div class="timeline__row timeline__row--next">
+      <span class="timeline__year">2028</span>
+      <div class="timeline__what">
+        <h3>B.Tech CSE, expected</h3>
+        <p>Looking for a full-time software engineering role from 2028, and open to internships in the meantime.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 05 / CONTACT ============ -->
+<!-- ============ 05 / OFF HOURS (CHESS) ============ -->
+<section class="section section--aside" id="offhours">
+  <div class="section__head reveal">
+    <span class="section__num section__num--aside">Aside</span>
+    <div class="section__headtext">
+      <h2 class="section__title">Off hours</h2>
+      <p class="section__lead">
+        Chess is what I do after the code, not what I do instead of it — one
+        paragraph and the numbers, nothing more.
+      </p>
+    </div>
+  </div>
+
+  <div class="aside reveal">
+    <div class="aside__body">
+      <p>
+        I have played rated chess for seven years and competed on the FIDE
+        list since 2024. It is a hobby with the same underlying discipline as
+        the work above: prepare before the clock starts, calculate the
+        consequences of a move before you play it, and keep the position
+        simple when it gets complicated.
+      </p>
+      <p>
+        Chess also led to a real engineering project — the terminal client in
+        section 01.2 — which is the better reason to mention it.
+      </p>
+      <div class="aside__links">
+        <a class="textlink" href="https://ratings.fide.com/profile/547039647" target="_blank" rel="noopener">FIDE profile ↗</a>
+        <a class="textlink" href="https://www.chess.com/member/chess_sniffer" target="_blank" rel="noopener">Chess.com ↗</a>
+      </div>
+    </div>
+
+    <div class="ratings">
+      <div class="rating">
+        <span class="rating__num">1598</span>
+        <span class="rating__label">FIDE Rapid</span>
+        <span class="rating__note">peak 1632</span>
+      </div>
+      <div class="rating">
+        <span class="rating__num">1631</span>
+        <span class="rating__label">FIDE Blitz</span>
+        <span class="rating__note">peak 1661</span>
+      </div>
+      <div class="rating">
+        <span class="rating__num">1909</span>
+        <span class="rating__label">Chess.com Rapid</span>
+        <span class="rating__note">3,475 games</span>
+      </div>
+      <div class="rating">
+        <span class="rating__num">23</span>
+        <span class="rating__label">Rated FIDE games</span>
+        <span class="rating__note">since 2024</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="aside__results reveal">
+    <span class="aside__results-label">Results</span>
+    ECA Open International · Skillcraft International Open (2nd) ·
+    Maharathi International Open (3rd) · Bareilly Rapid Open (3rd) ·
+    IIT Kanpur (Bronze)
+  </p>
+</section>
+
+<!-- ============ 06 / CONTACT ============ -->
 <section class="section section--contact" id="contact">
   <div class="contact reveal">
-    <span class="section__tag">05 / Contact</span>
-    <h2 class="contact__title">Let's talk<span class="nav__dot">.</span></h2>
-    <p class="contact__lead">
-      A project you want built, a chess lesson, or just a question about the
-      code — my inbox is open.
-    </p>
+    <div class="contact__left">
+      <span class="section__num">05</span>
+      <h2 class="contact__title">Contact</h2>
+      <p class="contact__lede">
+        Hiring for a software engineering role, reviewing a project, or just
+        want to argue about operator precedence — this is the fastest way to
+        reach me.
+      </p>
+      <a class="contact__mail" href="mailto:shauryaprataprai2007@gmail.com">shauryaprataprai2007@gmail.com</a>
+      <p class="contact__meta">
+        Lucknow, Uttar Pradesh, India · responds within a day or two
+      </p>
+    </div>
 
-    <div class="contact__grid">
-      <a class="contact__card" href="https://github.com/KneelMortals" target="_blank" rel="noopener">
-        <span class="contact__icon">
-          <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        </span>
-        <span class="contact__meta">
+    <ul class="contact__links">
+      <li>
+        <a href="https://github.com/KneelMortals" target="_blank" rel="noopener">
           <span class="contact__label">GitHub</span>
           <span class="contact__value">@KneelMortals</span>
-        </span>
-        <span class="contact__arrow">&#8599;</span>
-      </a>
-      <a class="contact__card" href="https://www.linkedin.com/in/shauryaprataprai/" target="_blank" rel="noopener">
-        <span class="contact__icon">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
-        </span>
-        <span class="contact__meta">
+          <span class="contact__arrow">↗</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/shauryaprataprai/" target="_blank" rel="noopener">
           <span class="contact__label">LinkedIn</span>
           <span class="contact__value">/in/shauryaprataprai</span>
-        </span>
-        <span class="contact__arrow">&#8599;</span>
-      </a>
-      <a class="contact__card" href="mailto:shauryaprataprai2007@gmail.com">
-        <span class="contact__icon">&#9993;</span>
-        <span class="contact__meta">
-          <span class="contact__label">Email</span>
-          <span class="contact__value">shauryaprataprai2007@gmail.com</span>
-        </span>
-        <span class="contact__arrow">&#8599;</span>
-      </a>
-      <a class="contact__card" href="https://www.chess.com/member/chess_sniffer" target="_blank" rel="noopener">
-        <span class="contact__icon">&#9822;</span>
-        <span class="contact__meta">
+          <span class="contact__arrow">↗</span>
+        </a>
+      </li>
+      <li>
+        <a href="assets/shaurya-pratap-rai-resume.pdf">
+          <span class="contact__label">Résumé</span>
+          <span class="contact__value">PDF · one page</span>
+          <span class="contact__arrow">↓</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.chess.com/member/chess_sniffer" target="_blank" rel="noopener">
           <span class="contact__label">Chess.com</span>
-          <span class="contact__value">Chess_Sniffer</span>
-        </span>
-        <span class="contact__arrow">&#8599;</span>
-      </a>
-      <a class="contact__card" href="https://lichess.org/@/kneel_mortals" target="_blank" rel="noopener">
-        <span class="contact__icon">&#9820;</span>
-        <span class="contact__meta">
+          <span class="contact__value">chess_sniffer</span>
+          <span class="contact__arrow">↗</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://lichess.org/@/kneel_mortals" target="_blank" rel="noopener">
           <span class="contact__label">Lichess</span>
           <span class="contact__value">@kneel_mortals</span>
-        </span>
-        <span class="contact__arrow">&#8599;</span>
-      </a>
-      <a class="contact__card" href="https://www.instagram.com/caffeinated_smoke/" target="_blank" rel="noopener">
-        <span class="contact__icon">&#9678;</span>
-        <span class="contact__meta">
+          <span class="contact__arrow">↗</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/caffeinated_smoke/" target="_blank" rel="noopener">
           <span class="contact__label">Instagram</span>
           <span class="contact__value">@caffeinated_smoke</span>
-        </span>
-        <span class="contact__arrow">&#8599;</span>
-      </a>
-      <a class="contact__card" href="https://x.com/ShauryaRaiOm" target="_blank" rel="noopener">
-        <span class="contact__icon">&#120143;</span>
-        <span class="contact__meta">
-          <span class="contact__label">X / Twitter</span>
+          <span class="contact__arrow">↗</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://x.com/ShauryaRaiOm" target="_blank" rel="noopener">
+          <span class="contact__label">X</span>
           <span class="contact__value">@ShauryaRaiOm</span>
-        </span>
-        <span class="contact__arrow">&#8599;</span>
-      </a>
-    </div>
-
-    <div class="contact__meta-row">
-      <span class="pill"><span class="pulse-dot pulse-dot--sm"></span> Open to opportunities</span>
-      <span class="pill">&#128205; Lucknow, Uttar Pradesh, India</span>
-      <span class="pill">&#127979; FIDE ID 547039647</span>
-    </div>
+          <span class="contact__arrow">↗</span>
+        </a>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -735,15 +746,16 @@
 <footer class="footer">
   <div class="footer__inner">
     <p class="footer__copy">
-      Built by <strong>Shaurya Pratap Rai</strong> &middot;
-      <span id="year">2026</span>
+      <span class="footer__mark">SP</span>
+      <span>Shaurya Pratap Rai — Software Engineer</span>
     </p>
     <p class="footer__note">
-      Hand-written HTML, CSS and JavaScript &middot; ratings checked against the official FIDE list.
+      Hand-written HTML, CSS and JavaScript. No framework, no build step, no trackers.
+      <span id="year">2026</span>
     </p>
     <a class="footer__top" href="#top">
-      Back to top
-      <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg>
+      Top
+      <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg>
     </a>
   </div>
 </footer>

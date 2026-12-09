@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shaurya Pratap Rai — Software Engineer — Résumé</title>
+<style>
+  @page { size: A4; margin: 10mm 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8.8pt;
+    line-height: 1.26;
+    color: #16150f;
+    background: #fff;
+  }
+  .mono { font-family: "SF Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+
+  header {
+    border-bottom: 1.6pt solid #16150f;
+    padding-bottom: 6pt;
+    margin-bottom: 8pt;
+  }
+  h1 {
+    margin: 0;
+    font-size: 18pt;
+    letter-spacing: -.4pt;
+    font-weight: 700;
+  }
+  .role {
+    font-size: 9.2pt;
+    color: #a83d1a;
+    font-weight: 600;
+    margin-top: 2pt;
+  }
+  .contact {
+    margin-top: 5pt;
+    font-size: 8pt;
+    color: #4a4740;
+  }
+  .contact span { white-space: nowrap; }
+  .contact .sep { color: #a9a294; padding: 0 5pt; }
+
+  h2 {
+    font-size: 8.2pt;
+    letter-spacing: 1.5pt;
+    text-transform: uppercase;
+    color: #16150f;
+    border-bottom: .6pt solid #16150f;
+    padding-bottom: 2.4pt;
+    margin: 6.5pt 0 3.5pt;
+    font-weight: 700;
+  }
+
+  .summary { font-size: 8.4pt; line-height: 1.28; }
+  .summary strong { color: #16150f; }
+
+  .row { display: flex; gap: 12pt; }
+  .when {
+    flex: 0 0 66pt;
+    font-size: 8.4pt;
+    color: #6b665c;
+    font-weight: 600;
+    padding-top: 1.2pt;
+  }
+  .what { flex: 1; min-width: 0; }
+  .what h3 {
+    margin: 0;
+    font-size: 9.4pt;
+    font-weight: 700;
+  }
+  .what .org {
+    font-size: 8.5pt;
+    color: #a83d1a;
+    font-weight: 600;
+    margin-top: .5pt;
+  }
+  .what p { margin: 1.8pt 0 0; font-size: 8.3pt; color: #36332c; }
+  ul { margin: 2.5pt 0 0; padding-left: 10pt; list-style: square; }
+  li { margin-bottom: .7pt; font-size: 8.3pt; color: #36332c; }
+  li strong { color: #16150f; }
+
+  .cols { display: flex; gap: 16pt; }
+  .col { flex: 1; min-width: 0; }
+  .skill {
+    display: flex;
+    gap: 7pt;
+    padding: 1.4pt 0;
+    border-bottom: .5pt dotted #d8d2c4;
+  }
+  .skill:last-child { border-bottom: 0; }
+  .skill b {
+    flex: 0 0 82pt;
+    font-size: 8.6pt;
+    color: #6b665c;
+    font-weight: 600;
+  }
+  .skill span { font-size: 8.3pt; }
+
+  .edu { margin-bottom: 2.5pt; }
+  .edu h3 { margin: 0; font-size: 10pt; font-weight: 700; }
+  .edu .meta { font-size: 8.4pt; color: #6b665c; margin-top: .4pt; }
+  .edu p { margin: 1.2pt 0 0; font-size: 8.3pt; color: #36332c; }
+
+  .note { font-size: 8.6pt; color: #6b665c; margin-top: 3pt; }
+  footer {
+    margin-top: 5pt;
+    padding-top: 2.5pt;
+    border-top: .5pt solid #d8d2c4;
+    font-size: 7.4pt;
+    color: #8b857a;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Shaurya Pratap Rai</h1>
+  <div class="role">Software Engineer — Flutter & Firebase (mobile client, backend, security rules)</div>
+  <div class="contact mono">
+    <span>Lucknow, Uttar Pradesh, India</span><span class="sep">|</span>
+    <span>shauryaprataprai2007@gmail.com</span><span class="sep">|</span>
+    <span>7307917981</span><span class="sep">|</span>
+    <span>github.com/KneelMortals</span><span class="sep">|</span>
+    <span>linkedin.com/in/shauryaprataprai</span>
+  </div>
+</header>
+
+<h2>Summary</h2>
+<p class="summary">
+  Software engineer building <strong>production mobile software end to end</strong> — the Flutter interface, the TypeScript Cloud Functions that own the business logic, and the Firestore security rules that decide who may write what. Currently shipping <strong>StayServe</strong>, a student housing marketplace with live bookings, UPI payments and an admin console. Third-year B.Tech CSE student (graduating 2028); open to internships now and full-time roles from 2028.
+</p>
+
+<h2>Experience & Projects</h2>
+
+<div class="row">
+  <div class="when">2026 — Present</div>
+  <div class="what">
+    <h3>StayServe — student housing marketplace</h3>
+    <div class="org">Solo developer · Flutter, Dart, Firebase, TypeScript · Production</div>
+    <p>A two-sided marketplace connecting students looking for rooms with owners who list them: verified listings, in-app messaging, booking requests, UPI fee collection, owner invoicing, and an admin console for payment verification and rollout.</p>
+    <ul>
+      <li>Built the <strong>Flutter client</strong> (Riverpod, go_router, hand-written models) across <strong>13 feature modules</strong> — auth, listings, bookings, invoices, payments, messaging, reviews, notifications and admin.</li>
+      <li>Wrote <strong>36 Cloud Functions</strong> on Node 22 in TypeScript so every side effect (bookings, invoices, OTP, notifications, role claims) runs server-side; the client never decides business outcomes.</li>
+      <li>Authored <strong>1,227 lines of Firestore rules</strong> and 133 of Storage rules; <code>role</code> is server-owned, so no client write can grant admin access.</li>
+      <li>Constructed the <strong>UPI payment intent server-side</strong>, preventing a client from choosing the payee or altering the amount; payment references are recorded for reconciliation.</li>
+      <li>Maintained <strong>74 test files</strong> plus a Firebase Emulator rules suite in GitHub Actions on every push, with actions pinned to commit hashes.</li>
+      <li>Shipped per-ABI split APKs and an App Bundle for Play, avoiding the 40 MB per-device limit the universal APK exceeded.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="row">
+  <div class="when">2026</div>
+  <div class="what">
+    <h3>Chess with Cmd Line — Lichess terminal client</h3>
+    <div class="org">Python 3.11+ · asyncio, aiohttp, python-chess · MIT licensed</div>
+    <p>A text-only client for the official Lichess Board API (3,751 lines, 10 modules) that plays real human games through real-time seeks and direct challenges.</p>
+    <ul>
+      <li>Streams game state over NDJSON with auto-reconnect and resynchronisation, rebuilding one authoritative position from the server's move list rather than trusting the client.</li>
+      <li>Stores the access token in the OS secret store (macOS Keychain, Windows Credential Manager, or a 0600 file) — never in the repository — and installs as a normal <code>chess</code> command.</li>
+      <li>Supports SAN and UCI input including castling, en passant and every promotion, with non-blocking terminal input and explicit HTTP 400/401/403/404/429 handling.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="row">
+  <div class="when">2026</div>
+  <div class="what">
+    <h3>A Normal Calculator — expression evaluator</h3>
+    <div class="org">Java · Command line</div>
+    <p>A command-line expression evaluator that honours operator precedence instead of evaluating left to right, using the two-stack shunting-yard algorithm with per-operator priorities and a clean separation between evaluator and CLI.</p>
+  </div>
+</div>
+
+<h2>Technical Skills</h2>
+<div class="cols">
+  <div class="col">
+    <div class="skill"><b>Mobile</b><span>Flutter, Dart, Riverpod, go_router, intl, fl_chart</span></div>
+    <div class="skill"><b>Backend</b><span>Cloud Functions (Node 22, TypeScript), Firestore, Auth, Storage, App Check, Cloud Messaging</span></div>
+    <div class="skill"><b>Security</b><span>Firestore Security Rules, Storage Rules, custom claims, server-owned roles</span></div>
+  </div>
+  <div class="col">
+    <div class="skill"><b>Quality</b><span>flutter_test, integration_test, Firebase Emulator rules suite, GitHub Actions</span></div>
+    <div class="skill"><b>Languages</b><span>Dart, TypeScript, Python, Java, JavaScript, SQL, C++</span></div>
+    <div class="skill"><b>Tools</b><span>Git, Firebase CLI, Gradle, Xcode</span></div>
+  </div>
+</div>
+
+<h2>Education</h2>
+<div class="edu">
+  <h3>B.Tech, Computer Science & Engineering</h3>
+  <div class="meta">Babu Banarasi Das University, Lucknow · 2024 — 2028 (currently third year)</div>
+  <p>Coursework: data structures, DBMS, OS, networks, automata theory, computer graphics.</p>
+</div>
+<div class="edu">
+  <h3>Senior School Certificate (CBSE)</h3>
+  <div class="meta">2024 · 62.60%</div>
+</div>
+
+<div class="cols">
+  <div class="col">
+    <h2>Awards</h2>
+    <p class="summary">UP State OTR Scholarship & Fee Reimbursement, session 2024–25 — ₹1,25,000 approved.</p>
+  </div>
+  <div class="col">
+    <h2>Interests</h2>
+    <p class="summary">Rated chess (FIDE 1598 rapid, 1631 blitz) — an after-hours hobby, not the focus of this application.</p>
+  </div>
+</div>
+
+<footer>
+  <span>Shaurya Pratap Rai — Software Engineer</span>
+  <span class="mono">kneelmortals.github.io/portfolio</span>
+</footer>
+
+</body>
+</html>
