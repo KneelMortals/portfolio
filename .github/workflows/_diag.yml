@@ -1,0 +1,51 @@
+name: diag chess.com
+
+on:
+  workflow_dispatch:
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe chess.com
+        run: |
+          URL="https://api.chess.com/pub/player/chess_sniffer"
+          echo "--- plain curl, no headers ---"
+          curl -s -o /tmp/a.out -w 'http %{http_code} bytes %{size_download}\n' "$URL" || true
+          head -c 200 /tmp/a.out; echo
+          echo "--- browser UA ---"
+          curl -s --compressed -o /tmp/b.out -w 'http %{http_code} bytes %{size_download}\n' \
+            -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36" \
+            -H "Accept: application/json" "$URL" || true
+          head -c 200 /tmp/b.out; echo
+          echo "--- full browser headers ---"
+          curl -s --compressed -o /tmp/c.out -w 'http %{http_code} bytes %{size_download}\n' \
+            -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36" \
+            -H "Accept: application/json, text/plain, */*" \
+            -H "Accept-Language: en-US,en;q=0.9" \
+            -H "Referer: https://www.chess.com/" \
+            -H "Origin: https://www.chess.com" \
+            -H "Sec-Fetch-Dest: empty" \
+            -H "Sec-Fetch-Mode: cors" \
+            -H "Sec-Fetch-Site: same-site" \
+            "$URL" || true
+          head -c 200 /tmp/c.out; echo
+          echo "--- jsonp ---"
+          curl -s --compressed -o /tmp/d.out -w 'http %{http_code} bytes %{size_download}\n' \
+            -A "Mozilla/5.0 (Macintosh) Chrome/158.0.0.0" \
+            "$URL?callback=cb" || true
+          head -c 200 /tmp/d.out; echo
+          echo "--- archives ---"
+          curl -s --compressed -o /tmp/e.out -w 'http %{http_code} bytes %{size_download}\n' \
+            -A "Mozilla/5.0 (Macintosh) Chrome/158.0.0.0" \
+            "https://api.chess.com/pub/player/chess_sniffer/games/archives" || true
+          head -c 200 /tmp/e.out; echo
+          echo "--- plain http1.1 no compression, browser UA ---"
+          curl -s --http1.1 -o /tmp/f.out -w 'http %{http_code} bytes %{size_download}\n' \
+            -A "Mozilla/5.0 (Macintosh) Chrome/158.0.0.0" "$URL" || true
+          head -c 200 /tmp/f.out; echo
+          echo "--- descriptive UA ---"
+          curl -s --compressed -o /tmp/g.out -w 'http %{http_code} bytes %{size_download}\n' \
+            -A "portfolio-stats/1.0 (+https://kneelmortals.github.io/portfolio)" \
+            -H "Accept: application/json" "$URL" || true
+          head -c 200 /tmp/g.out; echo
