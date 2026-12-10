@@ -5,13 +5,14 @@ The public REST API needs no key:
 
   api.github.com/users/<user>/repos    every public repository
   api.github.com/users/<user>          the account itself (when it joined)
+  api.github.com/users/<user>/events   the recent public pushes
 
 Unauthenticated requests are limited to 60 an hour per address, which is
 plenty for one run every six hours. If a GITHUB_TOKEN is in the environment
 it is used instead, which lifts the limit.
 
 Output:
-  assets/data/github-stats.json   the repositories the page renders
+  assets/data/github-stats.json   the repositories and commits the page renders
 
 Usage:
   python3 scripts/update_github_stats.py
@@ -29,6 +30,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_PATH = os.path.join(ROOT, "assets", "data", "github-stats.json")
 
 GITHUB_USER = "KneelMortals"
+COMMIT_COUNT = 3
+
+# The scheduled job commits its own refresh every six hours. Those commits
+# are housekeeping, not activity worth showing.
+IGNORED_COMMIT_PREFIXES = ("chore: refresh the live figures",)
 
 UA = "ShauryaPratapRaiPortfolio/1.0 (+https://kneelmortals.github.io/portfolio)"
 
@@ -98,6 +104,25 @@ def load_previous():
         return {}
 
 
+def collect(label, getter, previous, key):
+    """Run a fetcher, falling back to the values from the last successful run.
+
+    The API goes down occasionally. A dead source should not take the whole
+    job down, and it should never blank the page - the last known values
+    stay until a fresh fetch replaces them.
+    """
+    try:
+        value = getter()
+        print("  %s: fetched" % label)
+        return value
+    except Exception as exc:
+        old = previous.get(key)
+        if not old:
+            raise
+        print("  %s: FAILED (%s) - keeping the last known values" % (label, exc))
+        return old
+
+
 def repositories():
     """Every public repository, newest push first."""
     rows = fetch_json(
@@ -120,11 +145,9 @@ def repositories():
             ),
             "language": row.get("language") or "",
             "stars": row.get("stargazers_count") or 0,
-            "forks": row.get("forks_count") or 0,
             "pushedAt": row.get("pushed_at") or "",
             "url": row.get("html_url")
             or "https://github.com/%s/%s" % (GITHUB_USER, name),
-            "topics": row.get("topics") or [],
         })
 
     repos.sort(key=lambda repo: repo["pushedAt"], reverse=True)
@@ -141,34 +164,76 @@ def account():
         year = int(match.group(1))
     return {
         "publicRepos": row.get("public_repos"),
-        "followers": row.get("followers") or 0,
         "joinedYear": year,
     }
 
 
-def build_stats():
-    repos = repositories()
-    info = account()
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+def commits(repo_names):
+    """The most recent public commits, newest first.
+
+    The public events endpoint no longer carries the commit messages, so
+    each repository's own commit list is read instead. One commit per
+    repository is kept, so the strip shows what is going on across the
+    account rather than the same repository three times.
+    """
+    rows = []
+    for name in repo_names:
+        try:
+            entries = fetch_json(
+                "https://api.github.com/repos/%s/%s/commits?per_page=5"
+                % (GITHUB_USER, name)
+            )
+        except Exception as exc:
+            print("    %s: %s" % (name, exc))
+            continue
+
+        for entry in entries:
+            commit = entry.get("commit") or {}
+            author = commit.get("author") or {}
+            message = (commit.get("message") or "").split("\n")[0]
+            if message.startswith(IGNORED_COMMIT_PREFIXES):
+                continue
+            rows.append({
+                "repo": name,
+                "msg": message,
+                "date": author.get("date") or "",
+                "url": entry.get("html_url") or "",
+            })
+            break
+
+    rows.sort(key=lambda row: row["date"], reverse=True)
+    return rows[:COMMIT_COUNT]
+
+
+def build_stats(previous):
+    repos = collect("repositories", repositories, previous, "repos")
+    info = collect("account", account, previous, "account")
+    recent = collect(
+        "commits", lambda: commits([repo["name"] for repo in repos]),
+        previous, "commits",
+    )
+
     return {
-        "updated": now,
+        "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "user": GITHUB_USER,
-        "publicRepos": info["publicRepos"] or len(repos),
+        "publicRepos": info.get("publicRepos") or len(repos),
         "totalStars": sum(repo["stars"] for repo in repos),
-        "joinedYear": info["joinedYear"],
+        "joinedYear": info.get("joinedYear"),
         "repos": repos,
+        "commits": recent,
     }
 
 
 def write_stats(stats):
     body = json.dumps(stats, indent=2, ensure_ascii=False) + "\n"
-    previous = None
+    current = ""
     if os.path.exists(DATA_PATH):
         with open(DATA_PATH, encoding="utf-8") as handle:
-            previous = handle.read()
-    if previous == body:
+            current = handle.read()
+    if current == body:
         print("  github stats are unchanged")
         return False
+    os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
     with open(DATA_PATH, "w", encoding="utf-8") as handle:
         handle.write(body)
     print("  wrote %s" % os.path.relpath(DATA_PATH, ROOT))
@@ -176,9 +241,10 @@ def write_stats(stats):
 
 
 def main():
-    print("Fetching the public repositories of %s ..." % GITHUB_USER)
+    print("Fetching the public repositories and commits of %s ..." % GITHUB_USER)
+    previous = load_previous()
     try:
-        stats = build_stats()
+        stats = build_stats(previous)
     except Exception as exc:
         print("  GitHub: FAILED (%s) - keeping the last known values" % exc)
         return 0
@@ -190,6 +256,8 @@ def main():
         "  %d public repositories, %d stars, latest: %s"
         % (stats["publicRepos"], stats["totalStars"], names)
     )
+    for commit in stats["commits"]:
+        print("    %s  %s  %s" % (commit["date"][:10], commit["repo"], commit["msg"][:60]))
     return 0
 
 

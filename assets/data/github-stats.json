@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T03:08:01Z",
+  "updated": "2026-12-10T03:50:06Z",
   "user": "KneelMortals",
   "publicRepos": 5,
   "totalStars": 8,
@@ -10,63 +10,60 @@
       "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
       "language": "HTML",
       "stars": 2,
-      "forks": 0,
-      "pushedAt": "2026-12-10T03:04:21Z",
-      "url": "https://github.com/KneelMortals/portfolio",
-      "topics": []
+      "pushedAt": "2026-12-10T03:08:03Z",
+      "url": "https://github.com/KneelMortals/portfolio"
     },
     {
       "name": "A-Normal-Calculator",
       "description": "A command-line expression evaluator in Java — lexer, recursive-descent parser, immutable AST and evaluator. 30 functions, variables, zero dependencies. Clone and run.",
       "language": "Java",
       "stars": 2,
-      "forks": 0,
       "pushedAt": "2026-12-09T19:19:04Z",
-      "url": "https://github.com/KneelMortals/A-Normal-Calculator",
-      "topics": [
-        "ast",
-        "calculator",
-        "cli",
-        "expression-evaluator",
-        "java",
-        "math",
-        "no-dependencies",
-        "parser",
-        "recursive-descent"
-      ]
+      "url": "https://github.com/KneelMortals/A-Normal-Calculator"
     },
     {
       "name": "KneelMortals",
       "description": "Config files for my GitHub profile.",
       "language": "",
       "stars": 2,
-      "forks": 0,
       "pushedAt": "2026-12-08T20:19:54Z",
-      "url": "https://github.com/KneelMortals/KneelMortals",
-      "topics": [
-        "config",
-        "github-config"
-      ]
+      "url": "https://github.com/KneelMortals/KneelMortals"
     },
     {
       "name": "Chess-with-cmd-line",
       "description": "A text-only terminal client for playing chess on Lichess, with a one-time token setup and direct challenges by username.",
       "language": "Python",
       "stars": 1,
-      "forks": 0,
       "pushedAt": "2026-12-08T10:44:48Z",
-      "url": "https://github.com/KneelMortals/Chess-with-cmd-line",
-      "topics": []
+      "url": "https://github.com/KneelMortals/Chess-with-cmd-line"
     },
     {
       "name": "StayServe",
       "description": "A marketplace where students find rooms and room owners list them — live bookings, UPI payments and an admin console.",
       "language": "Dart",
       "stars": 1,
-      "forks": 0,
       "pushedAt": "2026-12-08T05:27:09Z",
-      "url": "https://github.com/KneelMortals/StayServe",
-      "topics": []
+      "url": "https://github.com/KneelMortals/StayServe"
+    }
+  ],
+  "commits": [
+    {
+      "repo": "portfolio",
+      "msg": "Make the GitHub figures live data",
+      "date": "2026-12-10T03:04:18Z",
+      "url": "https://github.com/KneelMortals/portfolio/commit/504e604aaf37ca80d0bb48d20cf2861e087b9d68"
+    },
+    {
+      "repo": "A-Normal-Calculator",
+      "msg": "Slim the repository down to what a player actually needs",
+      "date": "2026-12-09T19:18:24Z",
+      "url": "https://github.com/KneelMortals/A-Normal-Calculator/commit/761575f038f4a18f4066b46a8e4cb80ad9606ca9"
+    },
+    {
+      "repo": "KneelMortals",
+      "msg": "Update programming languages in README",
+      "date": "2026-12-08T20:19:54Z",
+      "url": "https://github.com/KneelMortals/KneelMortals/commit/876d546c8d4158fc8b629e97e2fec6394b074151"
     }
   ]
 }

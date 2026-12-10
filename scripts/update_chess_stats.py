@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Refresh the chess figures on the portfolio site.
 
-FIDE publishes no public API, so the profile page and the two endpoints its
-own charts call are parsed directly:
+FIDE publishes no public API, so the profile page and the endpoint its own
+chart calls are parsed directly:
 
   ratings.fide.com/profile/<id>          current standard / rapid / blitz
   ratings.fide.com/a_chart_data.phtml    rating history -> peak + first period
-  ratings.fide.com/a_data_stats.php      total rated games and the breakdown
 
 Chess.com has a public JSON API, but it stopped exposing the "perfs" block
 (current rating and peak), so the peak is recomputed from the monthly game
@@ -164,7 +163,7 @@ def fide_profile_html(fide_id):
 
 
 def parse_ratings(page, route):
-    """Current standard / rapid / blitz rating."""
+    """Current rapid and blitz rating."""
     if route == "w3c-text":
         lines = [line.strip() for line in page.splitlines()]
 
@@ -182,7 +181,6 @@ def parse_ratings(page, route):
             return int(value) if value and value.isdigit() else None
 
         return {
-            "standard": number(value_before("STANDARD")),
             "rapid": number(value_before("RAPID")),
             "blitz": number(value_before("BLITZ")),
         }
@@ -199,7 +197,6 @@ def parse_ratings(page, route):
         return int(value) if value.isdigit() else None
 
     return {
-        "standard": rating("profile-standart"),
         "rapid": rating("profile-rapid"),
         "blitz": rating("profile-blitz"),
     }
@@ -209,7 +206,7 @@ def parse_history_table(page):
     """The rating history table the profile page renders.
 
     Columns: period, standard rating, standard games, rapid, rapid games,
-    blitz, blitz games.
+    blitz, blitz games. The table only shows the most recent periods.
     """
     rows = []
     for row in re.findall(r"<tr>(.*?)</tr>", page, re.S):
@@ -228,24 +225,13 @@ def parse_history_table(page):
                 out.append(int(cells[index]))
         return out
 
-    def games(index):
-        out = []
-        for cells in rows:
-            if cells[index].isdigit():
-                out.append(int(cells[index]))
-        return out
-
     periods = [cells[0] for cells in rows]
     rapid = values(3)
     blitz = values(5)
     return {
         "rapidPeak": max(rapid) if rapid else None,
         "blitzPeak": max(blitz) if blitz else None,
-        "firstPeriod": min(periods) if periods else None,
         "firstPeriodYear": int(min(periods)[:4]) if periods else None,
-        "lastPeriod": max(periods) if periods else None,
-        "tableGamesRapid": sum(games(4)),
-        "tableGamesBlitz": sum(games(6)),
     }
 
 
@@ -291,18 +277,9 @@ def fide_history(fide_id, page=None):
 
         return {
             "source": "endpoint",
-            "standardPeak": peaks("rating"),
             "rapidPeak": peaks("rapid_rtng"),
             "blitzPeak": peaks("blitz_rtng"),
-            "firstPeriod": ("%04d-%02d" % min(periods)) if periods else None,
             "firstPeriodYear": min(periods)[0] if periods else None,
-            "lastPeriod": ("%04d-%02d" % max(periods)) if periods else None,
-            "tableGamesRapid": sum(
-                int(row.get("rapid_games") or 0) for row in rows
-            ),
-            "tableGamesBlitz": sum(
-                int(row.get("blitz_games") or 0) for row in rows
-            ),
         }
     except Exception as exc:
         print("    history endpoint: %s" % exc)
@@ -312,47 +289,6 @@ def fide_history(fide_id, page=None):
         history["source"] = "table"
         return history
     raise RuntimeError("no rating history available")
-
-
-def fide_stats(fide_id):
-    """Total rated games and the win/draw/loss breakdown.
-
-    This is the data behind the "Total Games" chart on the FIDE profile, so
-    it counts every rated game on the list - including the standard games
-    that never produced a rating.
-    """
-    rows = fetch_json(
-        "https://ratings.fide.com/a_data_stats.php?id1=%s" % fide_id,
-        headers=[
-            "Accept: application/json",
-            "Referer: https://ratings.fide.com/profile/%s" % fide_id,
-            "X-Requested-With: XMLHttpRequest",
-        ],
-    )
-    if isinstance(rows, dict):
-        rows = [rows]
-    row = rows[0] if rows else {}
-
-    def number(key):
-        try:
-            return int(str(row.get(key) or 0).strip() or 0)
-        except (TypeError, ValueError):
-            return 0
-
-    white = number("white_total")
-    black = number("black_total")
-    wins = number("white_win_num") + number("black_win_num")
-    draws = number("white_draw_num") + number("black_draw_num")
-
-    return {
-        "games": white + black,
-        "wins": wins,
-        "draws": draws,
-        "losses": white + black - wins - draws,
-        "gamesStandard": number("white_total_std") + number("black_total_std"),
-        "gamesRapid": number("white_total_rpd") + number("black_total_rpd"),
-        "gamesBlitz": number("white_total_blz") + number("black_total_blz"),
-    }
 
 
 # --------------------------------------------------------------------------
@@ -375,10 +311,7 @@ def chesscom(username):
     )["archives"]
 
     games = 0
-    per_class = {}
-    rated_per_class = {}
     peak = {}
-    current = {}
 
     for archive_url in archives:
         month_games = fetch_json(
@@ -389,9 +322,6 @@ def chesscom(username):
         for game in month_games:
             games += 1
             time_class = game.get("time_class") or "other"
-            per_class[time_class] = per_class.get(time_class, 0) + 1
-            if game.get("rated"):
-                rated_per_class[time_class] = rated_per_class.get(time_class, 0) + 1
 
             for side in ("white", "black"):
                 player = game.get(side) or {}
@@ -403,23 +333,14 @@ def chesscom(username):
                 rating = int(rating)
                 if rating > peak.get(time_class, 0):
                     peak[time_class] = rating
-                current[time_class] = rating
         time.sleep(0.2)
 
     return {
         "username": username,
         "games": games,
-        "gamesRapid": per_class.get("rapid", 0),
-        "gamesBlitz": per_class.get("blitz", 0),
-        "gamesBullet": per_class.get("bullet", 0),
-        "ratedGames": sum(rated_per_class.values()),
-        "peakRapid": peak.get("rapid"),
+        "peak": max([v for v in peak.values() if v], default=None),
         "peakBlitz": peak.get("blitz"),
         "peakBullet": peak.get("bullet"),
-        "peak": max([v for v in peak.values() if v], default=None),
-        "rapid": current.get("rapid"),
-        "blitz": current.get("blitz"),
-        "bullet": current.get("bullet"),
     }
 
 
@@ -468,7 +389,6 @@ def build_stats():
 
     fide = {
         "id": FIDE_ID,
-        "name": "Shaurya Pratap Rai",
         "url": "https://ratings.fide.com/profile/%s" % FIDE_ID,
     }
     page_holder = {}
@@ -491,37 +411,26 @@ def build_stats():
 
     fide.update(collect(
         "FIDE ratings", ratings,
-        {k: previous_fide.get(k) for k in ("standard", "rapid", "blitz")},
+        {k: previous_fide.get(k) for k in ("rapid", "blitz")},
         fide_at,
     ))
     fide.update(collect(
         "FIDE rating history", history,
         {k: previous_fide.get(k) for k in (
-            "standardPeak", "rapidPeak", "blitzPeak",
-            "firstPeriod", "firstPeriodYear", "lastPeriod",
-            "tableGamesRapid", "tableGamesBlitz")},
+            "rapidPeak", "blitzPeak", "firstPeriodYear")},
         fide_at,
     ))
-    fide.update(collect(
-        "FIDE games", lambda: fide_stats(FIDE_ID),
-        {k: previous_fide.get(k) for k in (
-            "games", "wins", "draws", "losses",
-            "gamesStandard", "gamesRapid", "gamesBlitz")},
-        fide_at,
-    ))
-
     # The table in the profile page only shows the most recent periods, so a
-    # peak can only grow and the first period can only move backwards. Both
+    # peak can only grow and the first year can only move backwards. Both
     # stay at their best known value until the full endpoint answers.
     if fide.get("source") == "table":
         for key in ("rapidPeak", "blitzPeak"):
             old = previous_fide.get(key)
             if old and (not fide.get(key) or old > fide[key]):
                 fide[key] = old
-        old_period = previous_fide.get("firstPeriod")
-        if old_period and (not fide.get("firstPeriod") or old_period < fide["firstPeriod"]):
-            fide["firstPeriod"] = old_period
-            fide["firstPeriodYear"] = previous_fide.get("firstPeriodYear")
+        old_year = previous_fide.get("firstPeriodYear")
+        if old_year and (not fide.get("firstPeriodYear") or old_year < fide["firstPeriodYear"]):
+            fide["firstPeriodYear"] = old_year
     fide.pop("source", None)
 
     cc = {
@@ -531,8 +440,7 @@ def build_stats():
     cc.update(collect(
         "Chess.com", lambda: chesscom(CHESSCOM_USER),
         {k: previous_cc.get(k) for k in (
-            "games", "ratedGames", "gamesRapid", "gamesBlitz", "gamesBullet",
-            "peak", "peakRapid", "peakBlitz", "peakBullet")},
+            "games", "peak", "peakBlitz", "peakBullet")},
         cc_at,
     ))
 
@@ -566,9 +474,8 @@ def patch_resume(stats):
         html = handle.read()
 
     updated = re.sub(
-        r"FIDE \d+ rapid, \d+ blitz(?:, \d+ rated games)?",
-        "FIDE %d rapid, %d blitz, %d rated games"
-        % (fide["rapid"], fide["blitz"], fide["games"]),
+        r"FIDE \d+ rapid, \d+ blitz",
+        "FIDE %d rapid, %d blitz" % (fide["rapid"], fide["blitz"]),
         html,
     )
     if updated == html:
@@ -642,12 +549,11 @@ def main():
 
     fide = stats["fide"]
     cc = stats["chesscom"]
-    print("  FIDE rapid %s (peak %s), blitz %s (peak %s)" % (
-        fide["rapid"], fide["rapidPeak"], fide["blitz"], fide["blitzPeak"]))
-    print("  FIDE %d rated games (%d std / %d rapid / %d blitz), first period %s" % (
-        fide["games"], fide["gamesStandard"], fide["gamesRapid"],
-        fide["gamesBlitz"], fide["firstPeriod"]))
-    print("  Chess.com %d games, peak %s" % (cc["games"], cc["peak"]))
+    print("  FIDE rapid %s (peak %s), blitz %s (peak %s), on the list since %s" % (
+        fide["rapid"], fide["rapidPeak"], fide["blitz"], fide["blitzPeak"],
+        fide["firstPeriodYear"]))
+    print("  Chess.com %d games, peak %s (blitz %s, bullet %s)" % (
+        cc["games"], cc["peak"], cc["peakBlitz"], cc["peakBullet"]))
 
     wrote = write_stats(stats)
     print("  %s assets/data/chess-stats.json" % ("wrote" if wrote else "unchanged"))

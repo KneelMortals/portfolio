@@ -5,22 +5,23 @@ Personal portfolio website, deployed to GitHub Pages.
 **Live site:** <https://kneelmortals.github.io/portfolio/>
 
 A static site: hand-written HTML, CSS and JavaScript. No framework, no build
-step, no analytics, no tracking.
+step, no analytics, no tracking. Every figure on the page is fetched by a
+scheduled job and written into a json file that the page reads at load.
 
 ## Layout
 
 ```text
 index.html                         the whole page
 assets/css/style.css               all styling
-assets/js/main.js                  rail tracking, live commit feed, counters, reveal
+assets/js/main.js                  rail tracking, live data, counters, reveal
 assets/resume.html                 source of the one-page resume PDF
 assets/shaurya-pratap-rai-resume.pdf
-assets/data/chess-stats.json       FIDE + Chess.com figures, written by the updater
-assets/data/github-stats.json      public repositories, written by the updater
+assets/data/chess-stats.json       FIDE + Chess.com figures
+assets/data/github-stats.json      public repositories and recent commits
 assets/img/                        profile, app screenshot, favicon, OG image
-scripts/update_chess_stats.py      fetches the chess figures and rewrites the data file
-scripts/update_github_stats.py     fetches the public repositories and rewrites the data file
-.github/workflows/                 the scheduled job that keeps those figures current
+scripts/update_chess_stats.py      fetches the chess figures
+scripts/update_github_stats.py     fetches the repositories and commits
+.github/workflows/                 the scheduled job that keeps them current
 .nojekyll                          tells GitHub Pages to serve the files as they are
 ```
 
@@ -35,28 +36,36 @@ git commit -m "Update portfolio"
 git push origin main
 ```
 
-## The chess figures are live data
+## The live figures
 
-The FIDE and Chess.com numbers in the "Off hours" section are not typed in by
-hand. `scripts/update_chess_stats.py` fetches them and writes
-`assets/data/chess-stats.json`; `assets/js/main.js` reads that file at page
-load and fills the numbers in, falling back to the values in the markup if the
-fetch fails.
+Nothing on the page is typed in by hand. Two updaters fetch the data and
+write two json files; `assets/js/main.js` reads those files at page load and
+fills the numbers in, falling back to the values in the markup if a fetch
+fails.
 
-| Figure | Source |
-| --- | --- |
-| FIDE current + peak rating | the profile page and its rating-history chart |
-| FIDE rated games | the same endpoint behind the profile's "Total Games" chart |
-| Chess.com peak rating + games | the monthly game archives, per time class |
-| First rating period | the earliest period in the rating history |
+| Figure | Source | File |
+| --- | --- | --- |
+| FIDE rapid + blitz rating and peak | the profile page and its rating-history chart | `chess-stats.json` |
+| First year on the FIDE list | the earliest period in the rating history | `chess-stats.json` |
+| Chess.com peak rating and games | the monthly game archives, per time class | `chess-stats.json` |
+| Public repositories, stars, languages | the GitHub REST API | `github-stats.json` |
+| Recent commits | each repository's own commit list | `github-stats.json` |
+| Public repository count, year joined | the GitHub REST API | `github-stats.json` |
 
-FIDE has no public API, so the profile page and the two endpoints its own
-charts call are parsed directly. Chess.com's public API stopped returning the
+The scheduled workflow (`.github/workflows/update-chess-stats.yml`, shown as
+**"Update live data"** in the Actions tab) runs both updaters every six
+hours, commits whatever changed and lets GitHub Pages redeploy. It can also
+be triggered by hand from the Actions tab. Nothing has to be done by hand:
+a source that cannot be reached keeps its last known value, so a flaky API
+never blanks a number out of the page.
+
+### Reaching FIDE from a build server
+
+FIDE publishes no public API, so the profile page and the endpoint its own
+chart calls are parsed directly. Chess.com's public API stopped returning the
 `perfs` block, so the peak rating is recomputed from the archives: a rating
 changes immediately after a game, so the highest pre-game rating is the
 highest rating ever held.
-
-### Reaching FIDE from a build server
 
 `ratings.fide.com` refuses connections from datacentre addresses, which is
 every GitHub runner, so the updater has more than one route:
@@ -68,56 +77,19 @@ every GitHub runner, so the updater has more than one route:
    current ratings and the rating history when it runs on GitHub.
 3. **The W3C text reader** - a last resort for the current ratings.
 
-Anything that cannot be fetched keeps its last known value, so a blocked or
-flaky source never blanks a number out of the page.
-
-Run it by hand any time:
+Run either updater by hand any time:
 
 ```sh
 python3 scripts/update_chess_stats.py --render-pdf   # data file + resume html + pdf
-git add -A && git commit -m "chore: refresh the chess figures" && git push
+python3 scripts/update_github_stats.py                # repositories + commits
 ```
-
-The scheduled workflow (`.github/workflows/update-chess-stats.yml`) runs it
-every six hours, commits whatever changed, and lets GitHub Pages redeploy. It
-can also be triggered by hand from the Actions tab.
-
-Chess.com needs no help at all: the scheduled job reads the archives and
-commits the new game count and peak ratings by itself. The FIDE numbers
-come from the same job, except for the "rated games" total - that one is
-only on an endpoint that refuses datacentre addresses, so it is refreshed
-when the updater runs from a home connection.
-
-## The GitHub figures are live data too
-
-The "Latest repositories" strip and the public-repository count in the fact
-bar are not typed in by hand either. `scripts/update_github_stats.py` reads
-the public REST API and writes `assets/data/github-stats.json`;
-`assets/js/main.js` renders that file at page load and falls back to the
-markup when the fetch fails.
-
-| Figure | Source |
-| --- | --- |
-| Repository list | `/users/KneelMortals/repos`, newest push first |
-| Stars, language, last push | the same response |
-| Public repository count, year joined | `/users/KneelMortals` |
-
-The API needs no key; the workflow passes its own `GITHUB_TOKEN` so the
-request is not counted against the 60-an-hour anonymous limit. Run it by
-hand with:
-
-```sh
-python3 scripts/update_github_stats.py
-```
-
-The scheduled workflow runs both updaters every six hours, commits whatever
-changed and lets GitHub Pages redeploy.
 
 ## Updating the resume
 
 `assets/shaurya-pratap-rai-resume.pdf` is rendered from
-`assets/resume.html`, which is a print-styled page. Render it with headless
-Chrome:
+`assets/resume.html`, which is a print-styled page. The scheduled job
+patches the two FIDE ratings in it and re-renders the PDF, so the resume and
+the site never disagree. Render it by hand with headless Chrome:
 
 ```sh
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
@@ -127,8 +99,7 @@ Chrome:
 ```
 
 Keep it to a single page, and update the copy in `index.html` when the resume
-changes so the two never disagree. The two FIDE ratings and the rated-game
-count in the resume are patched by the updater, so they always match the site.
+changes so the two never disagree.
 
 ## Content source
 
@@ -136,7 +107,7 @@ Everything on the page comes from real, verifiable data:
 
 - Chess ratings — <https://ratings.fide.com/profile/547039647>
 - Chess.com — <https://www.chess.com/member/chess_sniffer>
-- Projects, languages and the recent-commit feed — the GitHub API for
+- Projects, languages, repositories and commits — the GitHub API for
   `KneelMortals`
 - StayServe figures — the repository itself
 

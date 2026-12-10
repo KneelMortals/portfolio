@@ -135,70 +135,6 @@
     updateRail();
   }
 
-  /* ---------- Live commit feed (GitHub API) ---------- */
-  var feed = document.getElementById('commitFeed');
-  var feedNote = document.getElementById('commitNote');
-
-  var EVENTS_URL = 'https://api.github.com/users/KneelMortals/events/public?per_page=60';
-
-  if (feed) {
-    fetch(EVENTS_URL)
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (events) {
-        if (!events || !events.length) return;
-
-        var commits = [];
-        events.forEach(function (event) {
-          if (event.type !== 'PushEvent') return;
-          var payload = event.payload || {};
-          var list = payload.commits || [];
-          list.forEach(function (commit) {
-            commits.push({
-              repo: (payload.repo && payload.repo.name) || '',
-              msg: (commit.message || '').split('\n')[0],
-              date: (commit.author && commit.author.date) || event.created_at
-            });
-          });
-        });
-
-        if (!commits.length) return;
-
-        // Newest first, then take the three most recent.
-        commits.sort(function (a, b) {
-          return new Date(b.date) - new Date(a.date);
-        });
-        commits = commits.slice(0, 3);
-
-        feed.innerHTML = '';
-        commits.forEach(function (c) {
-          var li = document.createElement('li');
-          li.className = 'activity__item';
-
-          var repo = document.createElement('span');
-          repo.className = 'activity__repo';
-          repo.textContent = c.repo.replace('KneelMortals/', '');
-
-          var msg = document.createElement('span');
-          msg.className = 'activity__msg';
-          msg.textContent = c.msg;
-
-          var date = document.createElement('span');
-          date.className = 'activity__date';
-          date.textContent = String(c.date).slice(0, 10);
-
-          li.appendChild(repo);
-          li.appendChild(msg);
-          li.appendChild(date);
-          feed.appendChild(li);
-        });
-
-        if (feedNote) feedNote.textContent = 'Live from the GitHub API';
-      })
-      .catch(function () {
-        if (feedNote) feedNote.textContent = 'Last pushed 2026-12-08';
-      });
-  }
-
   /* ---------- Chess stats (FIDE + Chess.com, refreshed by a scheduled job) ---------- */
   var STATS_URL = 'assets/data/chess-stats.json';
 
@@ -238,8 +174,8 @@
       setText('fideBlitzNote', fide.blitzPeak ? 'peak ' + fide.blitzPeak : '');
       setText('ccPeak', cc.peak);
       setText('ccPeakNote', cc.games ? thousands(cc.games) + ' games' : '');
-      setText('fideGames', fide.games);
-      setText('fideGamesNote', fide.firstPeriodYear ? 'since ' + fide.firstPeriodYear : '');
+      setText('ccBlitzPeak', cc.peakBlitz);
+      setText('ccBlitzNote', cc.peakBullet ? 'bullet peak ' + cc.peakBullet : '');
       setText('fideSince', fide.firstPeriodYear);
 
       if (data.updated) {
@@ -251,8 +187,8 @@
       // The static numbers in the markup stay put when the fetch fails.
     });
 
-  /* ---------- Latest repositories (GitHub, refreshed by a scheduled job) ---------- */
-  var REPOS_URL = 'assets/data/github-stats.json';
+  /* ---------- GitHub data (repositories + commits, refreshed by a scheduled job) ---------- */
+  var GITHUB_URL = 'assets/data/github-stats.json';
 
   function day(value) {
     var when = new Date(value);
@@ -307,32 +243,69 @@
     return li;
   }
 
+  function commitItem(commit) {
+    var li = document.createElement('li');
+    li.className = 'activity__item';
+
+    var repo = document.createElement('span');
+    repo.className = 'activity__repo';
+    repo.textContent = commit.repo;
+
+    var msg = document.createElement('span');
+    msg.className = 'activity__msg';
+    msg.textContent = commit.msg;
+
+    var date = document.createElement('span');
+    date.className = 'activity__date';
+    date.textContent = String(commit.date).slice(0, 10);
+
+    li.appendChild(repo);
+    li.appendChild(msg);
+    li.appendChild(date);
+    return li;
+  }
+
   var repoList = document.getElementById('repoList');
   var repoNote = document.getElementById('repoNote');
+  var commitFeed = document.getElementById('commitFeed');
+  var commitNote = document.getElementById('commitNote');
 
-  if (repoList) {
-    fetch(REPOS_URL)
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (data) {
-        if (!data || !data.repos || !data.repos.length) return;
+  fetch(GITHUB_URL)
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data) return;
 
+      if (repoList && data.repos && data.repos.length) {
         repoList.innerHTML = '';
         data.repos.forEach(function (repo) {
           repoList.appendChild(repoItem(repo));
         });
+      }
 
-        setText('repoCount', data.publicRepos);
-        setText('joinedYear', data.joinedYear);
+      if (commitFeed && data.commits && data.commits.length) {
+        commitFeed.innerHTML = '';
+        data.commits.forEach(function (commit) {
+          commitFeed.appendChild(commitItem(commit));
+        });
+      }
 
-        if (repoNote && data.updated) {
-          repoNote.textContent = 'Live from the GitHub API — checked ' +
+      setText('repoCount', data.publicRepos);
+      setText('joinedYear', data.joinedYear);
+
+      if (data.updated) {
+        if (commitNote) {
+          commitNote.textContent = 'Live from the GitHub API — checked ' +
             stamp(data.updated);
         }
-      })
-      .catch(function () {
-        // The static markup stays put when the fetch fails.
-      });
-  }
+        if (repoNote) {
+          repoNote.textContent = thousands(data.totalStars) +
+            ' stars — checked ' + stamp(data.updated);
+        }
+      }
+    })
+    .catch(function () {
+      // The static markup stays put when the fetch fails.
+    });
 
   /* ---------- Footer year ---------- */
   var yearEl = document.getElementById('year');

@@ -1,43 +1,22 @@
 {
-  "updated": "2026-12-10T03:08:01Z",
-  "fideUpdated": "2026-12-10T03:06:54Z",
-  "chesscomUpdated": "2026-12-10T03:08:01Z",
+  "updated": "2026-12-10T03:51:52Z",
+  "fideUpdated": "2026-12-10T03:51:41Z",
+  "chesscomUpdated": "2026-12-10T03:51:52Z",
   "fide": {
     "id": "547039647",
-    "name": "Shaurya Pratap Rai",
     "url": "https://ratings.fide.com/profile/547039647",
-    "standard": null,
     "rapid": 1598,
     "blitz": 1631,
     "rapidPeak": 1632,
     "blitzPeak": 1661,
-    "firstPeriod": "2025-06",
-    "firstPeriodYear": 2025,
-    "lastPeriod": "2026-Sep",
-    "tableGamesRapid": 11,
-    "tableGamesBlitz": 12,
-    "games": 43,
-    "wins": 22,
-    "draws": 4,
-    "losses": 17,
-    "gamesStandard": 9,
-    "gamesRapid": 17,
-    "gamesBlitz": 17
+    "firstPeriodYear": 2025
   },
   "chesscom": {
     "username": "chess_sniffer",
     "url": "https://www.chess.com/member/chess_sniffer",
     "games": 4230,
-    "gamesRapid": 933,
-    "gamesBlitz": 2361,
-    "gamesBullet": 936,
-    "ratedGames": 3470,
-    "peakRapid": 1909,
-    "peakBlitz": 1756,
-    "peakBullet": 1626,
     "peak": 1909,
-    "rapid": 1909,
-    "blitz": 1708,
-    "bullet": 1405
+    "peakBlitz": 1756,
+    "peakBullet": 1626
   }
 }
