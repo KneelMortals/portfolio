@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-10T02:19:31Z",
-  "fideUpdated": "2026-12-10T02:19:22Z",
-  "chesscomUpdated": "2026-12-10T02:19:31Z",
+  "updated": "2026-12-10T02:23:40Z",
+  "fideUpdated": "2026-12-10T02:22:35Z",
+  "chesscomUpdated": "2026-12-10T02:23:40Z",
   "fide": {
     "id": "547039647",
     "name": "Shaurya Pratap Rai",
@@ -9,12 +9,11 @@
     "standard": null,
     "rapid": 1598,
     "blitz": 1631,
-    "standardPeak": null,
     "rapidPeak": 1632,
     "blitzPeak": 1661,
     "firstPeriod": "2025-06",
     "firstPeriodYear": 2025,
-    "lastPeriod": "2026-12",
+    "lastPeriod": "2026-Sep",
     "tableGamesRapid": 11,
     "tableGamesBlitz": 12,
     "games": 43,
@@ -28,17 +27,17 @@
   "chesscom": {
     "username": "chess_sniffer",
     "url": "https://www.chess.com/member/chess_sniffer",
-    "games": 4229,
+    "games": 4230,
     "gamesRapid": 933,
-    "gamesBlitz": 2360,
+    "gamesBlitz": 2361,
     "gamesBullet": 936,
-    "ratedGames": 3469,
+    "ratedGames": 3470,
     "peakRapid": 1909,
     "peakBlitz": 1756,
     "peakBullet": 1626,
     "peak": 1909,
     "rapid": 1909,
-    "blitz": 1701,
+    "blitz": 1708,
     "bullet": 1405
   }
 }
