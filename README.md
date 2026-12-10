@@ -72,13 +72,19 @@ flaky source never blanks a number out of the page.
 Run it by hand any time:
 
 ```sh
-python3 scripts/update_chess_stats.py            # data file + resume html
-python3 scripts/update_chess_stats.py --render-pdf   # also re-render the pdf
+python3 scripts/update_chess_stats.py --render-pdf   # data file + resume html + pdf
+git add -A && git commit -m "chore: refresh the chess figures" && git push
 ```
 
 The scheduled workflow (`.github/workflows/update-chess-stats.yml`) runs it
 every six hours, commits whatever changed, and lets GitHub Pages redeploy. It
 can also be triggered by hand from the Actions tab.
+
+Chess.com needs no help at all: the scheduled job reads the archives and
+commits the new game count and peak ratings by itself. The FIDE numbers
+come from the same job, except for the "rated games" total - that one is
+only on an endpoint that refuses datacentre addresses, so it is refreshed
+when the updater runs from a home connection.
 
 ## Updating the resume
 
