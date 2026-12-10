@@ -1,0 +1,37 @@
+{
+  "updated": "2026-12-10T01:13:01Z",
+  "fide": {
+    "id": "547039647",
+    "name": "Shaurya Pratap Rai",
+    "url": "https://ratings.fide.com/profile/547039647",
+    "standard": null,
+    "rapid": 1598,
+    "blitz": 1631,
+    "standardPeak": null,
+    "rapidPeak": 1632,
+    "blitzPeak": 1661,
+    "firstPeriod": "2025-06",
+    "firstPeriodYear": 2025,
+    "lastPeriod": "2026-12",
+    "games": 43,
+    "wins": 22,
+    "draws": 4,
+    "losses": 17,
+    "gamesStandard": 9,
+    "gamesRapid": 17,
+    "gamesBlitz": 17
+  },
+  "chesscom": {
+    "username": "chess_sniffer",
+    "url": "https://www.chess.com/member/chess_sniffer",
+    "games": 4226,
+    "ratedGames": 3466,
+    "gamesRapid": 931,
+    "gamesBlitz": 2359,
+    "gamesBullet": 936,
+    "peak": 1909,
+    "peakRapid": 1909,
+    "peakBlitz": 1756,
+    "peakBullet": 1626
+  }
+}

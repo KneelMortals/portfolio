@@ -1,0 +1,62 @@
+name: Update chess stats
+
+# FIDE publishes rating lists monthly and Chess.com ratings move constantly,
+# so the figures on the site are refreshed a few times a day. The job writes
+# assets/data/chess-stats.json, patches the two ratings in the resume html
+# and re-renders the resume pdf, then commits whatever changed - which
+# triggers a fresh GitHub Pages build.
+
+on:
+  schedule:
+    # Every six hours, a few minutes past the hour so the runner is not busy.
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chess-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install pypdf (used to check the resume stays one page)
+        run: pip install --quiet pypdf
+
+      - name: Fetch FIDE and Chess.com
+        run: python scripts/update_chess_stats.py --render-pdf
+
+      - name: Check the resume is still one page
+        run: |
+          python - <<'PY'
+          import pypdf, sys
+          pages = len(pypdf.PdfReader('assets/shaurya-pratap-rai-resume.pdf').pages)
+          print(f'resume pages: {pages}')
+          sys.exit(0 if pages == 1 else 1)
+          PY
+
+      - name: Commit the refresh
+        run: |
+          if git diff --quiet; then
+            echo 'Nothing changed - the ratings are the same.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/data/chess-stats.json assets/resume.html assets/shaurya-pratap-rai-resume.pdf
+          git commit -m 'chore: refresh the FIDE and Chess.com figures'
+          git pull --rebase origin main
+          git push origin HEAD:main

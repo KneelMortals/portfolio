@@ -15,7 +15,10 @@ assets/css/style.css               all styling
 assets/js/main.js                  rail tracking, live commit feed, counters, reveal
 assets/resume.html                 source of the one-page resume PDF
 assets/shaurya-pratap-rai-resume.pdf
+assets/data/chess-stats.json       FIDE + Chess.com figures, written by the updater
 assets/img/                        profile, app screenshot, favicon, OG image
+scripts/update_chess_stats.py      fetches the chess figures and rewrites the data file
+.github/workflows/                 the scheduled job that keeps those figures current
 .nojekyll                          tells GitHub Pages to serve the files as they are
 ```
 
@@ -29,6 +32,38 @@ git add -A
 git commit -m "Update portfolio"
 git push origin main
 ```
+
+## The chess figures are live data
+
+The FIDE and Chess.com numbers in the "Off hours" section are not typed in by
+hand. `scripts/update_chess_stats.py` fetches them and writes
+`assets/data/chess-stats.json`; `assets/js/main.js` reads that file at page
+load and fills the numbers in, falling back to the values in the markup if the
+fetch fails.
+
+| Figure | Source |
+| --- | --- |
+| FIDE current + peak rating | the profile page and its rating-history chart |
+| FIDE rated games | the same endpoint behind the profile's "Total Games" chart |
+| Chess.com peak rating + games | the monthly game archives, per time class |
+| First rating period | the earliest period in the rating history |
+
+FIDE has no public API, so the profile page and the two endpoints its own
+charts call are parsed directly. Chess.com's public API stopped returning the
+`perfs` block, so the peak rating is recomputed from the archives: a rating
+changes immediately after a game, so the highest pre-game rating is the
+highest rating ever held.
+
+Run it by hand any time:
+
+```sh
+python3 scripts/update_chess_stats.py            # data file + resume html
+python3 scripts/update_chess_stats.py --render-pdf   # also re-render the pdf
+```
+
+The scheduled workflow (`.github/workflows/update-chess-stats.yml`) runs it
+every six hours, commits whatever changed, and lets GitHub Pages redeploy. It
+can also be triggered by hand from the Actions tab.
 
 ## Updating the resume
 
@@ -44,16 +79,18 @@ Chrome:
 ```
 
 Keep it to a single page, and update the copy in `index.html` when the resume
-changes so the two never disagree.
+changes so the two never disagree. The two FIDE ratings and the rated-game
+count in the resume are patched by the updater, so they always match the site.
 
 ## Content source
 
 Everything on the page comes from real, verifiable data:
 
 - Chess ratings — <https://ratings.fide.com/profile/547039647>
+- Chess.com — <https://www.chess.com/member/chess_sniffer>
 - Projects, languages and the recent-commit feed — the GitHub API for
   `KneelMortals`
 - StayServe figures — the repository itself
 
-Update the ratings in `index.html` (search for `1598` and `1631`) and the
-project descriptions in the `#work` section whenever something changes.
+Update the project descriptions in the `#work` section whenever something
+changes.

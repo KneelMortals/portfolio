@@ -199,6 +199,58 @@
       });
   }
 
+  /* ---------- Chess stats (FIDE + Chess.com, refreshed by a scheduled job) ---------- */
+  var STATS_URL = 'assets/data/chess-stats.json';
+
+  function setText(id, value) {
+    var el = document.getElementById(id);
+    if (el && value !== null && value !== undefined && value !== '') {
+      el.textContent = value;
+    }
+  }
+
+  function thousands(value) {
+    return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function stamp(value) {
+    var when = new Date(value);
+    if (isNaN(when)) return '';
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var day = when.getUTCDate();
+    return day + ' ' + months[when.getUTCMonth()] + ' ' + when.getUTCFullYear() +
+      ', ' + String(when.getUTCHours()).padStart(2, '0') + ':' +
+      String(when.getUTCMinutes()).padStart(2, '0') + ' UTC';
+  }
+
+  fetch(STATS_URL)
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data || !data.fide || !data.chesscom) return;
+
+      var fide = data.fide;
+      var cc = data.chesscom;
+
+      setText('fideRapid', fide.rapid);
+      setText('fideRapidNote', fide.rapidPeak ? 'peak ' + fide.rapidPeak : '');
+      setText('fideBlitz', fide.blitz);
+      setText('fideBlitzNote', fide.blitzPeak ? 'peak ' + fide.blitzPeak : '');
+      setText('ccPeak', cc.peak);
+      setText('ccPeakNote', cc.games ? thousands(cc.games) + ' games' : '');
+      setText('fideGames', fide.games);
+      setText('fideGamesNote', fide.firstPeriodYear ? 'since ' + fide.firstPeriodYear : '');
+      setText('fideSince', fide.firstPeriodYear);
+
+      if (data.updated) {
+        setText('statsStamp',
+          'FIDE and Chess.com figures refresh automatically \u2014 checked ' + stamp(data.updated) + '.');
+      }
+    })
+    .catch(function () {
+      // The static numbers in the markup stay put when the fetch fails.
+    });
+
   /* ---------- Footer year ---------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

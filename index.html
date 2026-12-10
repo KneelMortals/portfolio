@@ -648,7 +648,7 @@
     <div class="aside__body">
       <p>
         I have played rated chess for seven years and competed on the FIDE
-        list since 2024. It is a hobby with the same underlying discipline as
+        list since <span id="fideSince">2025</span>. It is a hobby with the same underlying discipline as
         the work above: prepare before the clock starts, calculate the
         consequences of a move before you play it, and keep the position
         simple when it gets complicated.
@@ -671,26 +671,29 @@
 
     <div class="ratings">
       <div class="rating">
-        <span class="rating__num">1598</span>
+        <span class="rating__num" id="fideRapid">1598</span>
         <span class="rating__label">FIDE Rapid</span>
-        <span class="rating__note">peak 1632</span>
+        <span class="rating__note" id="fideRapidNote">peak 1632</span>
       </div>
       <div class="rating">
-        <span class="rating__num">1631</span>
+        <span class="rating__num" id="fideBlitz">1631</span>
         <span class="rating__label">FIDE Blitz</span>
-        <span class="rating__note">peak 1661</span>
+        <span class="rating__note" id="fideBlitzNote">peak 1661</span>
       </div>
       <div class="rating">
-        <span class="rating__num">1909</span>
-        <span class="rating__label">Chess.com Rapid</span>
-        <span class="rating__note">3,475 games</span>
+        <span class="rating__num" id="ccPeak">1909</span>
+        <span class="rating__label">Chess.com peak</span>
+        <span class="rating__note" id="ccPeakNote">4,226 games</span>
       </div>
       <div class="rating">
-        <span class="rating__num">23</span>
+        <span class="rating__num" id="fideGames">43</span>
         <span class="rating__label">Rated FIDE games</span>
-        <span class="rating__note">since 2024</span>
+        <span class="rating__note" id="fideGamesNote">since 2025</span>
       </div>
     </div>
+    <p class="ratings__stamp" id="statsStamp">
+      FIDE and Chess.com figures refresh automatically &mdash; checked 10 Dec 2026, 01:08 UTC.
+    </p>
   </div>
 
   <p class="aside__results reveal">

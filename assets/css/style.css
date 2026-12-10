@@ -1138,6 +1138,14 @@ body::before {
   color: var(--text-faint);
   margin-top: 3px;
 }
+.ratings__stamp {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: .62rem;
+  letter-spacing: .03em;
+  color: var(--text-faint);
+}
+.rating__num, .rating__note { transition: color .3s ease; }
 
 .aside__results {
   margin-top: 26px;

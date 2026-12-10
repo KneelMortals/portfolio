@@ -2,3 +2,6 @@
 
 # Temporary audit harness written by the layout audit script
 _frame*.html
+
+# Python bytecode from the stats updater
+__pycache__/
