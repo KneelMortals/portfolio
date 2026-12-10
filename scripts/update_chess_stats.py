@@ -57,8 +57,17 @@ def fetch(url, data=None, headers=None, tries=3):
     curl is used rather than urllib: chess.com rejects python's default
     request fingerprint with a 403, and curl is present on both macOS and
     the GitHub runner.
+
+    -4 matters on the runner: its IPv6 route blackholes, so a curl that
+    tries IPv6 first hangs until the connect timeout instead of falling
+    back. The short connect timeout stops a dead host from eating the
+    whole job.
     """
-    cmd = ["curl", "-sS", "--http1.1", "--compressed", "-A", UA]
+    cmd = [
+        "curl", "-sS", "--http1.1", "--compressed", "-4",
+        "--connect-timeout", "15", "--max-time", "60",
+        "-A", UA,
+    ]
     for header in headers or []:
         cmd += ["-H", header]
     if data is not None:
@@ -67,11 +76,16 @@ def fetch(url, data=None, headers=None, tries=3):
 
     last_error = ""
     for attempt in range(tries):
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
+        try:
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=75)
+        except subprocess.TimeoutExpired:
+            last_error = "timed out"
+            time.sleep(2 * (attempt + 1))
+            continue
         if proc.returncode == 0 and proc.stdout.strip():
             return proc.stdout
         last_error = proc.stderr.strip() or "empty response"
-        time.sleep(1.5 * (attempt + 1))
+        time.sleep(2 * (attempt + 1))
     raise RuntimeError("GET %s failed: %s" % (url, last_error))
 
 
@@ -259,48 +273,88 @@ def chesscom(username):
 # Output
 # --------------------------------------------------------------------------
 
+def load_previous():
+    """The last data file, used as the fallback when a source is unreachable."""
+    if not os.path.exists(DATA_PATH):
+        return {}
+    try:
+        with open(DATA_PATH, encoding="utf-8") as handle:
+            return json.load(handle)
+    except (ValueError, OSError):
+        return {}
+
+
+def collect(label, getter, fallback=None, when=None):
+    """Run a fetcher, falling back to the values from the last successful run.
+
+    FIDE and Chess.com both go down occasionally. A dead source should not
+    take the whole job down, and it should never blank a number out of the
+    page - the last known values stay until a fresh fetch replaces them.
+    """
+    try:
+        value = getter()
+        print("  %s: fetched" % label)
+        if when is not None:
+            when[0] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        return value
+    except Exception as exc:
+        keep = {k: v for k, v in (fallback or {}).items() if v is not None}
+        if not keep:
+            raise
+        print("  %s: FAILED (%s) - keeping the last known values" % (label, exc))
+        return keep
+
+
 def build_stats():
-    profile = fide_profile(FIDE_ID)
-    history = fide_history(FIDE_ID)
-    stats = fide_stats(FIDE_ID)
-    cc = chesscom(CHESSCOM_USER)
+    previous = load_previous()
+    previous_fide = previous.get("fide") or {}
+    previous_cc = previous.get("chesscom") or {}
+    fide_at = [None]
+    cc_at = [None]
+
+    fide = {
+        "id": FIDE_ID,
+        "name": "Shaurya Pratap Rai",
+        "url": "https://ratings.fide.com/profile/%s" % FIDE_ID,
+    }
+    fide.update(collect(
+        "FIDE ratings", lambda: fide_profile(FIDE_ID),
+        {k: previous_fide.get(k) for k in ("standard", "rapid", "blitz")},
+        fide_at,
+    ))
+    fide.update(collect(
+        "FIDE rating history", lambda: fide_history(FIDE_ID),
+        {k: previous_fide.get(k) for k in (
+            "standardPeak", "rapidPeak", "blitzPeak",
+            "firstPeriod", "firstPeriodYear", "lastPeriod")},
+        fide_at,
+    ))
+    fide.update(collect(
+        "FIDE games", lambda: fide_stats(FIDE_ID),
+        {k: previous_fide.get(k) for k in (
+            "games", "wins", "draws", "losses",
+            "gamesStandard", "gamesRapid", "gamesBlitz")},
+        fide_at,
+    ))
+
+    cc = {
+        "username": CHESSCOM_USER,
+        "url": "https://www.chess.com/member/%s" % CHESSCOM_USER,
+    }
+    cc.update(collect(
+        "Chess.com", lambda: chesscom(CHESSCOM_USER),
+        {k: previous_cc.get(k) for k in (
+            "games", "ratedGames", "gamesRapid", "gamesBlitz", "gamesBullet",
+            "peak", "peakRapid", "peakBlitz", "peakBullet")},
+        cc_at,
+    ))
 
     return {
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "fide": {
-            "id": FIDE_ID,
-            "name": "Shaurya Pratap Rai",
-            "url": "https://ratings.fide.com/profile/%s" % FIDE_ID,
-            "standard": profile["standard"],
-            "rapid": profile["rapid"],
-            "blitz": profile["blitz"],
-            "standardPeak": history["standardPeak"],
-            "rapidPeak": history["rapidPeak"],
-            "blitzPeak": history["blitzPeak"],
-            "firstPeriod": history["firstPeriod"],
-            "firstPeriodYear": history["firstPeriodYear"],
-            "lastPeriod": history["lastPeriod"],
-            "games": stats["games"],
-            "wins": stats["wins"],
-            "draws": stats["draws"],
-            "losses": stats["losses"],
-            "gamesStandard": stats["gamesStandard"],
-            "gamesRapid": stats["gamesRapid"],
-            "gamesBlitz": stats["gamesBlitz"],
-        },
-        "chesscom": {
-            "username": CHESSCOM_USER,
-            "url": "https://www.chess.com/member/%s" % CHESSCOM_USER,
-            "games": cc["games"],
-            "ratedGames": cc["ratedGames"],
-            "gamesRapid": cc["gamesRapid"],
-            "gamesBlitz": cc["gamesBlitz"],
-            "gamesBullet": cc["gamesBullet"],
-            "peak": cc["peak"],
-            "peakRapid": cc["peakRapid"],
-            "peakBlitz": cc["peakBlitz"],
-            "peakBullet": cc["peakBullet"],
-        },
+        "fideUpdated": fide_at[0] or previous.get("fideUpdated"),
+        "chesscomUpdated": cc_at[0] or previous.get("chesscomUpdated"),
+        "fide": fide,
+        "chesscom": cc,
     }
 
 
