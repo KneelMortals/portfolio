@@ -45,13 +45,18 @@ UA = (
     "(KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
 )
 
+# chess.com asks for a descriptive User-Agent and runs Cloudflare in front
+# of the API. A browser string from a datacentre address gets a "Just a
+# moment..." challenge page instead of json; a named client gets the json.
+CHESSCOM_UA = "ShauryaPratapRaiPortfolio/1.0 (+https://kneelmortals.github.io/portfolio)"
+
 MONTHS = {
     "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
     "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12,
 }
 
 
-def fetch(url, data=None, headers=None, tries=3):
+def fetch(url, data=None, headers=None, tries=3, ua=None):
     """GET/POST a URL and return the body as text.
 
     curl is used rather than urllib: chess.com rejects python's default
@@ -66,7 +71,7 @@ def fetch(url, data=None, headers=None, tries=3):
     cmd = [
         "curl", "-sS", "--http1.1", "--compressed", "-4",
         "--connect-timeout", "15", "--max-time", "60",
-        "-A", UA,
+        "-A", ua or UA,
     ]
     for header in headers or []:
         cmd += ["-H", header]
@@ -89,10 +94,16 @@ def fetch(url, data=None, headers=None, tries=3):
     raise RuntimeError("GET %s failed: %s" % (url, last_error))
 
 
-def fetch_json(url, data=None, headers=None):
-    body = fetch(url, data=data, headers=headers)
+def fetch_json(url, data=None, headers=None, ua=None):
+    body = fetch(url, data=data, headers=headers, ua=ua)
     # FIDE answers with a UTF-8 BOM in front of the JSON.
-    return json.loads(body.lstrip("\ufeff").strip())
+    try:
+        return json.loads(body.lstrip("\ufeff").strip())
+    except ValueError as exc:
+        snippet = re.sub(r"\s+", " ", body[:120]).strip()
+        raise RuntimeError(
+            "%s did not return json (%s) - first bytes: %s" % (url, exc, snippet)
+        )
 
 
 # --------------------------------------------------------------------------
@@ -222,7 +233,11 @@ def chesscom(username):
     rating ever held.
     """
     base = "https://api.chess.com/pub/player/%s" % username
-    archives = fetch_json(base + "/games/archives")["archives"]
+    archives = fetch_json(
+        base + "/games/archives",
+        headers=["Accept: application/json"],
+        ua=CHESSCOM_UA,
+    )["archives"]
 
     games = 0
     per_class = {}
@@ -231,7 +246,11 @@ def chesscom(username):
     current = {}
 
     for archive_url in archives:
-        month_games = fetch_json(archive_url)["games"]
+        month_games = fetch_json(
+            archive_url,
+            headers=["Accept: application/json"],
+            ua=CHESSCOM_UA,
+        )["games"]
         for game in month_games:
             games += 1
             time_class = game.get("time_class") or "other"
