@@ -1,15 +1,13 @@
 {
-  "updated": "2026-12-10T01:29:03Z",
+  "updated": "2026-12-10T01:32:27Z",
   "fideUpdated": "2026-12-10T01:28:47Z",
-  "chesscomUpdated": "2026-12-10T01:29:03Z",
+  "chesscomUpdated": "2026-12-10T01:32:27Z",
   "fide": {
     "id": "547039647",
     "name": "Shaurya Pratap Rai",
     "url": "https://ratings.fide.com/profile/547039647",
-    "standard": null,
     "rapid": 1598,
     "blitz": 1631,
-    "standardPeak": null,
     "rapidPeak": 1632,
     "blitzPeak": 1661,
     "firstPeriod": "2025-06",
