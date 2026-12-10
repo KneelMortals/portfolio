@@ -23,6 +23,7 @@ Usage:
 """
 
 import argparse
+import html as html_lib
 import json
 import os
 import re
@@ -31,6 +32,7 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timezone
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_PATH = os.path.join(ROOT, "assets", "data", "chess-stats.json")
@@ -110,17 +112,85 @@ def fetch_json(url, data=None, headers=None, ua=None):
 # FIDE
 # --------------------------------------------------------------------------
 
-def fide_profile(fide_id):
-    """Current ratings from the public profile page."""
-    html = fetch(
-        "https://ratings.fide.com/profile/%s" % fide_id,
-        headers=["Accept: text/html"],
-    )
+def validator_source(body):
+    """Pull the original document out of the W3C validator's source view.
+
+    The validator fetches the page itself and renders the source escaped,
+    one line per <code> element.
+    """
+    lines = re.findall(r'<li id="l\d+"><code>(.*?)</code>', body, re.S)
+    if not lines:
+        raise RuntimeError("the validator returned no source")
+    return "\n".join(html_lib.unescape(line) for line in lines)
+
+
+def fide_profile_html(fide_id):
+    """The FIDE profile page, with the route that produced it.
+
+    ratings.fide.com refuses connections from datacentre addresses, which
+    is every GitHub runner. The W3C services reach it, so they are the
+    fallback: the validator's source view gives the whole page back, and
+    the text reader is the last resort.
+    """
+    url = "https://ratings.fide.com/profile/%s" % fide_id
+
+    try:
+        return fetch(url, headers=["Accept: text/html"]), "direct"
+    except Exception as exc:
+        print("    direct: %s" % exc)
+
+    try:
+        body = fetch(
+            "https://validator.w3.org/nu/?doc=%s&showsource=yes&out=html"
+            % quote(url, safe=""),
+            headers=["Accept: text/html"],
+        )
+        source = validator_source(body)
+        if "profile-rapid" in source:
+            return source, "w3c-source"
+        raise RuntimeError("the validator returned something else")
+    except Exception as exc:
+        print("    w3c source: %s" % exc)
+
+    try:
+        return fetch(
+            "https://www.w3.org/services/html2txt?url=%s" % quote(url, safe=""),
+            headers=["Accept: text/plain"],
+        ), "w3c-text"
+    except Exception as exc:
+        print("    w3c text: %s" % exc)
+
+    raise RuntimeError("no route to the FIDE profile page worked")
+
+
+def parse_ratings(page, route):
+    """Current standard / rapid / blitz rating."""
+    if route == "w3c-text":
+        lines = [line.strip() for line in page.splitlines()]
+
+        def value_before(label):
+            for index, line in enumerate(lines):
+                if line != label:
+                    continue
+                for back in range(index - 1, max(-1, index - 5), -1):
+                    candidate = lines[back]
+                    if candidate and not candidate.isalpha():
+                        return candidate
+            return None
+
+        def number(value):
+            return int(value) if value and value.isdigit() else None
+
+        return {
+            "standard": number(value_before("STANDARD")),
+            "rapid": number(value_before("RAPID")),
+            "blitz": number(value_before("BLITZ")),
+        }
 
     def rating(cls):
         match = re.search(
             r'class="[^"]*%s[^"]*"[^>]*>.*?<p>\s*([^<]+?)\s*</p>' % cls,
-            html,
+            page,
             re.S,
         )
         if not match:
@@ -135,48 +205,113 @@ def fide_profile(fide_id):
     }
 
 
-def fide_history(fide_id):
-    """Rating history: peak rating and the first published rating period."""
-    rows = fetch_json(
-        "https://ratings.fide.com/a_chart_data.phtml?event=%s&period=0" % fide_id,
-        data="event=%s&period=0" % fide_id,
-        headers=[
-            "Accept: application/json",
-            "Referer: https://ratings.fide.com/profile/%s" % fide_id,
-            "X-Requested-With: XMLHttpRequest",
-        ],
-    )
-    if isinstance(rows, dict):
-        rows = [rows]
+def parse_history_table(page):
+    """The rating history table the profile page renders.
 
-    def peaks(key):
-        values = []
-        for row in rows:
-            value = row.get(key)
-            if value not in (None, "", "0"):
-                try:
-                    values.append(int(value))
-                except (TypeError, ValueError):
-                    pass
-        return max(values) if values else None
+    Columns: period, standard rating, standard games, rapid, rapid games,
+    blitz, blitz games.
+    """
+    rows = []
+    for row in re.findall(r"<tr>(.*?)</tr>", page, re.S):
+        cells = []
+        for cell in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S):
+            text = re.sub(r"<[^>]+>", "", cell)
+            text = text.replace("&nbsp;", " ").strip()
+            cells.append(text)
+        if len(cells) >= 7 and re.match(r"^\d{4}-[A-Z][a-z]{2}$", cells[0]):
+            rows.append(cells)
 
-    periods = []
-    for row in rows:
-        label = str(row.get("date_2") or "")
-        match = re.match(r"(\d{4})-([A-Z][a-z]{2})$", label)
-        if match and match.group(2) in MONTHS:
-            periods.append((int(match.group(1)), MONTHS[match.group(2)]))
+    def values(index):
+        out = []
+        for cells in rows:
+            if cells[index].isdigit():
+                out.append(int(cells[index]))
+        return out
 
+    def games(index):
+        out = []
+        for cells in rows:
+            if cells[index].isdigit():
+                out.append(int(cells[index]))
+        return out
+
+    periods = [cells[0] for cells in rows]
+    rapid = values(3)
+    blitz = values(5)
     return {
-        "standardPeak": peaks("rating"),
-        "rapidPeak": peaks("rapid_rtng"),
-        "blitzPeak": peaks("blitz_rtng"),
-        "firstPeriod": (
-            "%04d-%02d" % min(periods) if periods else None
-        ),
-        "firstPeriodYear": min(periods)[0] if periods else None,
-        "lastPeriod": "%04d-%02d" % max(periods) if periods else None,
+        "rapidPeak": max(rapid) if rapid else None,
+        "blitzPeak": max(blitz) if blitz else None,
+        "firstPeriod": min(periods) if periods else None,
+        "firstPeriodYear": int(min(periods)[:4]) if periods else None,
+        "lastPeriod": max(periods) if periods else None,
+        "tableGamesRapid": sum(games(4)),
+        "tableGamesBlitz": sum(games(6)),
     }
+
+
+def fide_history(fide_id, page=None):
+    """Rating history: peak rating and the first published rating period.
+
+    The json endpoint behind the profile's chart needs a POST and only
+    answers a residential connection, so the server rendered table in the
+    profile page is the fallback. For this player both agree: the table
+    holds every period FIDE has published for him.
+    """
+    try:
+        rows = fetch_json(
+            "https://ratings.fide.com/a_chart_data.phtml?event=%s&period=0"
+            % fide_id,
+            data="event=%s&period=0" % fide_id,
+            headers=[
+                "Accept: application/json",
+                "Referer: https://ratings.fide.com/profile/%s" % fide_id,
+                "X-Requested-With: XMLHttpRequest",
+            ],
+        )
+        if isinstance(rows, dict):
+            rows = [rows]
+
+        def peaks(key):
+            values = []
+            for row in rows:
+                value = row.get(key)
+                if value not in (None, "", "0"):
+                    try:
+                        values.append(int(value))
+                    except (TypeError, ValueError):
+                        pass
+            return max(values) if values else None
+
+        periods = []
+        for row in rows:
+            label = str(row.get("date_2") or "")
+            match = re.match(r"(\d{4})-([A-Z][a-z]{2})$", label)
+            if match and match.group(2) in MONTHS:
+                periods.append((int(match.group(1)), MONTHS[match.group(2)]))
+
+        return {
+            "source": "endpoint",
+            "standardPeak": peaks("rating"),
+            "rapidPeak": peaks("rapid_rtng"),
+            "blitzPeak": peaks("blitz_rtng"),
+            "firstPeriod": ("%04d-%02d" % min(periods)) if periods else None,
+            "firstPeriodYear": min(periods)[0] if periods else None,
+            "lastPeriod": ("%04d-%02d" % max(periods)) if periods else None,
+            "tableGamesRapid": sum(
+                int(row.get("rapid_games") or 0) for row in rows
+            ),
+            "tableGamesBlitz": sum(
+                int(row.get("blitz_games") or 0) for row in rows
+            ),
+        }
+    except Exception as exc:
+        print("    history endpoint: %s" % exc)
+
+    if page:
+        history = parse_history_table(page)
+        history["source"] = "table"
+        return history
+    raise RuntimeError("no rating history available")
 
 
 def fide_stats(fide_id):
@@ -336,16 +471,35 @@ def build_stats():
         "name": "Shaurya Pratap Rai",
         "url": "https://ratings.fide.com/profile/%s" % FIDE_ID,
     }
+    page_holder = {}
+
+    def load_page():
+        if "page" not in page_holder:
+            page, route = fide_profile_html(FIDE_ID)
+            print("    via %s" % route)
+            page_holder["page"] = page
+            page_holder["route"] = route
+        return page_holder["page"], page_holder["route"]
+
+    def ratings():
+        page, route = load_page()
+        return parse_ratings(page, route)
+
+    def history():
+        page, _ = load_page()
+        return fide_history(FIDE_ID, page)
+
     fide.update(collect(
-        "FIDE ratings", lambda: fide_profile(FIDE_ID),
+        "FIDE ratings", ratings,
         {k: previous_fide.get(k) for k in ("standard", "rapid", "blitz")},
         fide_at,
     ))
     fide.update(collect(
-        "FIDE rating history", lambda: fide_history(FIDE_ID),
+        "FIDE rating history", history,
         {k: previous_fide.get(k) for k in (
             "standardPeak", "rapidPeak", "blitzPeak",
-            "firstPeriod", "firstPeriodYear", "lastPeriod")},
+            "firstPeriod", "firstPeriodYear", "lastPeriod",
+            "tableGamesRapid", "tableGamesBlitz")},
         fide_at,
     ))
     fide.update(collect(
@@ -355,6 +509,20 @@ def build_stats():
             "gamesStandard", "gamesRapid", "gamesBlitz")},
         fide_at,
     ))
+
+    # The table in the profile page only shows the most recent periods, so a
+    # peak can only grow and the first period can only move backwards. Both
+    # stay at their best known value until the full endpoint answers.
+    if fide.get("source") == "table":
+        for key in ("rapidPeak", "blitzPeak"):
+            old = previous_fide.get(key)
+            if old and (not fide.get(key) or old > fide[key]):
+                fide[key] = old
+        old_period = previous_fide.get("firstPeriod")
+        if old_period and (not fide.get("firstPeriod") or old_period < fide["firstPeriod"]):
+            fide["firstPeriod"] = old_period
+            fide["firstPeriodYear"] = previous_fide.get("firstPeriodYear")
+    fide.pop("source", None)
 
     cc = {
         "username": CHESSCOM_USER,

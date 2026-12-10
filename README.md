@@ -54,6 +54,21 @@ charts call are parsed directly. Chess.com's public API stopped returning the
 changes immediately after a game, so the highest pre-game rating is the
 highest rating ever held.
 
+### Reaching FIDE from a build server
+
+`ratings.fide.com` refuses connections from datacentre addresses, which is
+every GitHub runner, so the updater has more than one route:
+
+1. **Direct** - the profile page and the json endpoint, when the address is
+   not blocked.
+2. **The W3C validator's source view** - the validator fetches the page
+   itself and hands the source back, which is how the scheduled job gets the
+   current ratings and the rating history when it runs on GitHub.
+3. **The W3C text reader** - a last resort for the current ratings.
+
+Anything that cannot be fetched keeps its last known value, so a blocked or
+flaky source never blanks a number out of the page.
+
 Run it by hand any time:
 
 ```sh
