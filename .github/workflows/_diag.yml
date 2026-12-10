@@ -1,0 +1,22 @@
+name: diag fide
+
+on:
+  workflow_dispatch:
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Probe FIDE repeatedly
+        run: |
+          for i in 1 2 3 4 5 6; do
+            start=$(date +%s)
+            code=$(curl -s -4 --connect-timeout 25 --max-time 60 -o /tmp/fide.out -w '%{http_code}' \
+              -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36" \
+              "https://ratings.fide.com/profile/547039647" 2>/tmp/fide.err)
+            rc=$?
+            end=$(date +%s)
+            echo "attempt $i: rc=$rc http=$code bytes=$(wc -c < /tmp/fide.out) seconds=$((end-start)) err=$(head -c 120 /tmp/fide.err)"
+            sleep 20
+          done
