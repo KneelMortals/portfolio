@@ -251,6 +251,89 @@
       // The static numbers in the markup stay put when the fetch fails.
     });
 
+  /* ---------- Latest repositories (GitHub, refreshed by a scheduled job) ---------- */
+  var REPOS_URL = 'assets/data/github-stats.json';
+
+  function day(value) {
+    var when = new Date(value);
+    if (isNaN(when)) return '';
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return when.getUTCDate() + ' ' + months[when.getUTCMonth()] +
+      ' ' + when.getUTCFullYear();
+  }
+
+  function repoItem(repo) {
+    var li = document.createElement('li');
+    li.className = 'repos__item';
+
+    var link = document.createElement('a');
+    link.className = 'repos__name';
+    link.href = repo.url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = repo.name;
+
+    var meta = document.createElement('p');
+    meta.className = 'repos__meta';
+
+    if (repo.language) {
+      var lang = document.createElement('span');
+      lang.className = 'repos__lang';
+      lang.textContent = repo.language;
+      meta.appendChild(lang);
+    }
+
+    var stars = document.createElement('span');
+    stars.className = 'repos__stars';
+    stars.textContent = '★ ' + repo.stars;
+    meta.appendChild(stars);
+
+    var pushed = document.createElement('span');
+    pushed.className = 'repos__date';
+    pushed.textContent = day(repo.pushedAt);
+    meta.appendChild(pushed);
+
+    li.appendChild(link);
+
+    if (repo.description) {
+      var desc = document.createElement('p');
+      desc.className = 'repos__desc';
+      desc.textContent = repo.description;
+      li.appendChild(desc);
+    }
+
+    li.appendChild(meta);
+    return li;
+  }
+
+  var repoList = document.getElementById('repoList');
+  var repoNote = document.getElementById('repoNote');
+
+  if (repoList) {
+    fetch(REPOS_URL)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !data.repos || !data.repos.length) return;
+
+        repoList.innerHTML = '';
+        data.repos.forEach(function (repo) {
+          repoList.appendChild(repoItem(repo));
+        });
+
+        setText('repoCount', data.publicRepos);
+        setText('joinedYear', data.joinedYear);
+
+        if (repoNote && data.updated) {
+          repoNote.textContent = 'Live from the GitHub API — checked ' +
+            stamp(data.updated);
+        }
+      })
+      .catch(function () {
+        // The static markup stays put when the fetch fails.
+      });
+  }
+
   /* ---------- Footer year ---------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

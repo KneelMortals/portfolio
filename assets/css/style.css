@@ -619,6 +619,80 @@ body::before {
 }
 
 /* ============================================================
+   REPOSITORY STRIP — live from the GitHub API
+   ============================================================ */
+.repos {
+  margin-left: var(--rail-w);
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg-deep);
+}
+.repos__inner {
+  max-width: calc(var(--maxw) + 96px);
+  margin: 0 auto;
+  padding: 18px clamp(20px, 4vw, 48px) 22px;
+}
+.repos__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: .64rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.repos__list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.repos__item {
+  border-left: 1px solid var(--rule-strong);
+  padding: 0 18px;
+  min-width: 0;
+}
+.repos__item:first-child { padding-left: 0; border-left: 0; }
+.repos__name {
+  font-family: var(--font-mono);
+  font-size: .76rem;
+  font-weight: 700;
+  color: var(--accent-2);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.repos__name:hover { color: var(--accent); text-decoration: underline; }
+.repos__desc {
+  margin: 7px 0 0;
+  font-size: .78rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+.repos__meta {
+  margin: 9px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: .6rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.repos__stars { color: var(--gold); }
+.repos__note {
+  margin: 14px 0 0;
+  font-family: var(--font-mono);
+  font-size: .6rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* ============================================================
    SECTION SHELL
    ============================================================ */
 .section {
@@ -1313,9 +1387,15 @@ body::before {
 @media (max-width: 1180px) {
   .rail { display: none; }
   .nav { left: 0; }
-  .hero, .activity, .section, .footer { margin-left: 0; }
+  .hero, .activity, .repos, .section, .footer { margin-left: 0; }
   .hero, .section { max-width: none; }
-  .activity__inner, .footer__inner { max-width: none; }
+  .activity__inner, .repos__inner, .footer__inner { max-width: none; }
+}
+
+@media (max-width: 1040px) {
+  .repos__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .repos__item:nth-child(4) { border-left: 0; padding-left: 0; }
+  .repos__item:nth-child(n + 4) { border-top: 1px solid var(--rule-strong); padding-top: 16px; }
 }
 
 @media (max-width: 1040px) {
@@ -1371,6 +1451,17 @@ body::before {
   }
   .activity__item:first-child { border-top: 0; }
   .activity__note { display: none; }
+  .repos__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .repos__item {
+    padding: 12px 14px;
+    border-left: 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .repos__item:nth-child(odd) { padding-left: 0; }
+  .repos__item:nth-child(n + 3) { border-top: 1px solid var(--rule-strong); padding-top: 16px; }
+  .repos__item:nth-child(even) { padding-right: 0; }
+  .repos__item:first-child { border-top: 0; padding-top: 0; }
+  .repos__item:nth-child(2) { border-top: 0; padding-top: 0; }
   .stack { grid-template-columns: minmax(0, 1fr); }
   .factbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero__right { flex-direction: column; }

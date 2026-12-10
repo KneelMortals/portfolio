@@ -1,0 +1,72 @@
+{
+  "updated": "2026-12-10T02:55:26Z",
+  "user": "KneelMortals",
+  "publicRepos": 5,
+  "totalStars": 8,
+  "joinedYear": 2024,
+  "repos": [
+    {
+      "name": "portfolio",
+      "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
+      "language": "HTML",
+      "stars": 2,
+      "forks": 0,
+      "pushedAt": "2026-12-10T02:40:59Z",
+      "url": "https://github.com/KneelMortals/portfolio",
+      "topics": []
+    },
+    {
+      "name": "A-Normal-Calculator",
+      "description": "A command-line expression evaluator in Java — lexer, recursive-descent parser, immutable AST and evaluator. 30 functions, variables, zero dependencies. Clone and run.",
+      "language": "Java",
+      "stars": 2,
+      "forks": 0,
+      "pushedAt": "2026-12-09T19:19:04Z",
+      "url": "https://github.com/KneelMortals/A-Normal-Calculator",
+      "topics": [
+        "ast",
+        "calculator",
+        "cli",
+        "expression-evaluator",
+        "java",
+        "math",
+        "no-dependencies",
+        "parser",
+        "recursive-descent"
+      ]
+    },
+    {
+      "name": "KneelMortals",
+      "description": "Config files for my GitHub profile.",
+      "language": "",
+      "stars": 2,
+      "forks": 0,
+      "pushedAt": "2026-12-08T20:19:54Z",
+      "url": "https://github.com/KneelMortals/KneelMortals",
+      "topics": [
+        "config",
+        "github-config"
+      ]
+    },
+    {
+      "name": "Chess-with-cmd-line",
+      "description": "A text-only terminal client for playing chess on Lichess, with a one-time token setup and direct challenges by username.",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-12-08T10:44:48Z",
+      "url": "https://github.com/KneelMortals/Chess-with-cmd-line",
+      "topics": []
+    },
+    {
+      "name": "StayServe",
+      "description": "A marketplace where students find rooms and room owners list them — live bookings, UPI payments and an admin console.",
+      "language": "Dart",
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-12-08T05:27:09Z",
+      "url": "https://github.com/KneelMortals/StayServe",
+      "topics": []
+    }
+  ]
+}

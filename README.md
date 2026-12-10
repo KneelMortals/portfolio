@@ -16,8 +16,10 @@ assets/js/main.js                  rail tracking, live commit feed, counters, re
 assets/resume.html                 source of the one-page resume PDF
 assets/shaurya-pratap-rai-resume.pdf
 assets/data/chess-stats.json       FIDE + Chess.com figures, written by the updater
+assets/data/github-stats.json      public repositories, written by the updater
 assets/img/                        profile, app screenshot, favicon, OG image
 scripts/update_chess_stats.py      fetches the chess figures and rewrites the data file
+scripts/update_github_stats.py     fetches the public repositories and rewrites the data file
 .github/workflows/                 the scheduled job that keeps those figures current
 .nojekyll                          tells GitHub Pages to serve the files as they are
 ```
@@ -85,6 +87,31 @@ commits the new game count and peak ratings by itself. The FIDE numbers
 come from the same job, except for the "rated games" total - that one is
 only on an endpoint that refuses datacentre addresses, so it is refreshed
 when the updater runs from a home connection.
+
+## The GitHub figures are live data too
+
+The "Latest repositories" strip and the public-repository count in the fact
+bar are not typed in by hand either. `scripts/update_github_stats.py` reads
+the public REST API and writes `assets/data/github-stats.json`;
+`assets/js/main.js` renders that file at page load and falls back to the
+markup when the fetch fails.
+
+| Figure | Source |
+| --- | --- |
+| Repository list | `/users/KneelMortals/repos`, newest push first |
+| Stars, language, last push | the same response |
+| Public repository count, year joined | `/users/KneelMortals` |
+
+The API needs no key; the workflow passes its own `GITHUB_TOKEN` so the
+request is not counted against the 60-an-hour anonymous limit. Run it by
+hand with:
+
+```sh
+python3 scripts/update_github_stats.py
+```
+
+The scheduled workflow runs both updaters every six hours, commits whatever
+changed and lets GitHub Pages redeploy.
 
 ## Updating the resume
 

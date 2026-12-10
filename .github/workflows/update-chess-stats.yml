@@ -1,10 +1,10 @@
-name: Update chess stats
+name: Update live data
 
-# FIDE publishes rating lists monthly and Chess.com ratings move constantly,
-# so the figures on the site are refreshed a few times a day. The job writes
-# assets/data/chess-stats.json, patches the two ratings in the resume html
-# and re-renders the resume pdf, then commits whatever changed - which
-# triggers a fresh GitHub Pages build.
+# The site carries live figures: FIDE ratings and Chess.com games from the
+# chess updater, and the public repositories from the GitHub API. The job
+# writes both json files, patches the two ratings in the resume html,
+# re-renders the resume pdf, then commits whatever changed - which triggers
+# a fresh GitHub Pages build.
 
 on:
   schedule:
@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: chess-stats
+  group: live-data
   cancel-in-progress: false
 
 jobs:
@@ -39,6 +39,11 @@ jobs:
       - name: Fetch FIDE and Chess.com
         run: python scripts/update_chess_stats.py --render-pdf
 
+      - name: Fetch the GitHub repositories
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/update_github_stats.py
+
       - name: Check the resume is still one page
         run: |
           python - <<'PY'
@@ -51,12 +56,13 @@ jobs:
       - name: Commit the refresh
         run: |
           if git diff --quiet; then
-            echo 'Nothing changed - the ratings are the same.'
+            echo 'Nothing changed - the figures are the same.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/data/chess-stats.json assets/resume.html assets/shaurya-pratap-rai-resume.pdf
-          git commit -m 'chore: refresh the FIDE and Chess.com figures'
+          git add assets/data/chess-stats.json assets/data/github-stats.json \
+              assets/resume.html assets/shaurya-pratap-rai-resume.pdf
+          git commit -m 'chore: refresh the live figures'
           git pull --rebase origin main
           git push origin HEAD:main
