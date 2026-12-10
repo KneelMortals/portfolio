@@ -1,1 +1,4 @@
 .DS_Store
+
+# Temporary audit harness written by the layout audit script
+_frame*.html
