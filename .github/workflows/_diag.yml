@@ -1,22 +1,31 @@
-name: diag fide
+name: diag runners
 
 on:
   workflow_dispatch:
 
 jobs:
-  diag:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     steps:
-      - name: Probe FIDE repeatedly
+      - name: Probe FIDE and chess.com
+        shell: bash
         run: |
-          for i in 1 2 3 4 5 6; do
+          for i in 1 2 3; do
             start=$(date +%s)
             code=$(curl -s -4 --connect-timeout 25 --max-time 60 -o /tmp/fide.out -w '%{http_code}' \
               -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36" \
-              "https://ratings.fide.com/profile/547039647" 2>/tmp/fide.err)
-            rc=$?
+              "https://ratings.fide.com/profile/547039647" 2>/tmp/fide.err || true)
             end=$(date +%s)
-            echo "attempt $i: rc=$rc http=$code bytes=$(wc -c < /tmp/fide.out) seconds=$((end-start)) err=$(head -c 120 /tmp/fide.err)"
-            sleep 20
+            echo "FIDE attempt $i: http=$code bytes=$(wc -c < /tmp/fide.out) seconds=$((end-start)) err=$(head -c 100 /tmp/fide.err)"
+            sleep 5
           done
+          code=$(curl -s --http1.1 --compressed --connect-timeout 25 --max-time 60 -o /tmp/cc.out -w '%{http_code}' \
+            -A "ShauryaPratapRaiPortfolio/1.0 (+https://kneelmortals.github.io/portfolio)" \
+            -H "Accept: application/json" \
+            "https://api.chess.com/pub/player/chess_sniffer/games/archives" 2>/tmp/cc.err || true)
+          echo "chess.com: http=$code bytes=$(wc -c < /tmp/cc.out) err=$(head -c 100 /tmp/cc.err)"
