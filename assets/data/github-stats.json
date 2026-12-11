@@ -1,10 +1,18 @@
 {
-  "updated": "2026-12-10T22:56:56Z",
+  "updated": "2026-12-11T15:16:30Z",
   "user": "KneelMortals",
   "publicRepos": 5,
   "totalStars": 8,
   "joinedYear": 2024,
   "repos": [
+    {
+      "name": "portfolio",
+      "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
+      "language": "HTML",
+      "stars": 2,
+      "pushedAt": "2026-12-10T22:56:58Z",
+      "url": "https://github.com/KneelMortals/portfolio"
+    },
     {
       "name": "Chess-with-cmd-line",
       "description": "A text-only terminal client for playing chess on Lichess, with a one-time token setup and direct challenges by username.",
@@ -12,14 +20,6 @@
       "stars": 1,
       "pushedAt": "2026-12-10T06:56:37Z",
       "url": "https://github.com/KneelMortals/Chess-with-cmd-line"
-    },
-    {
-      "name": "portfolio",
-      "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
-      "language": "HTML",
-      "stars": 2,
-      "pushedAt": "2026-12-10T03:58:42Z",
-      "url": "https://github.com/KneelMortals/portfolio"
     },
     {
       "name": "A-Normal-Calculator",
