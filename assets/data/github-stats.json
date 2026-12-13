@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T04:35:17Z",
+  "updated": "2026-12-13T21:47:12Z",
   "user": "KneelMortals",
   "publicRepos": 5,
   "totalStars": 8,
@@ -10,7 +10,7 @@
       "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
       "language": "HTML",
       "stars": 2,
-      "pushedAt": "2026-12-12T09:42:20Z",
+      "pushedAt": "2026-12-13T04:35:19Z",
       "url": "https://github.com/KneelMortals/portfolio"
     },
     {
@@ -54,16 +54,16 @@
       "url": "https://github.com/KneelMortals/Chess-with-cmd-line/commit/5ba9e1d6bd339df35c7205a1572b6dcb770ab4a1"
     },
     {
-      "repo": "portfolio",
-      "msg": "Automate the recent commits and drop the manual chess figure",
-      "date": "2026-12-10T03:55:32Z",
-      "url": "https://github.com/KneelMortals/portfolio/commit/be2b1c838a5b781c93209f283a576a6b82ae4e47"
-    },
-    {
       "repo": "A-Normal-Calculator",
       "msg": "Slim the repository down to what a player actually needs",
       "date": "2026-12-09T19:18:24Z",
       "url": "https://github.com/KneelMortals/A-Normal-Calculator/commit/761575f038f4a18f4066b46a8e4cb80ad9606ca9"
+    },
+    {
+      "repo": "KneelMortals",
+      "msg": "Update programming languages in README",
+      "date": "2026-12-08T20:19:54Z",
+      "url": "https://github.com/KneelMortals/KneelMortals/commit/876d546c8d4158fc8b629e97e2fec6394b074151"
     }
   ]
 }
