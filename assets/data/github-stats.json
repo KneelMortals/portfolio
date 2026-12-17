@@ -1,16 +1,24 @@
 {
-  "updated": "2026-12-16T21:08:02Z",
+  "updated": "2026-12-17T05:59:55Z",
   "user": "KneelMortals",
   "publicRepos": 5,
   "totalStars": 8,
   "joinedYear": 2024,
   "repos": [
     {
+      "name": "StayServe",
+      "description": "A marketplace where students find rooms and room owners list them — live bookings, UPI payments and an admin console.",
+      "language": "Dart",
+      "stars": 1,
+      "pushedAt": "2026-12-17T03:22:25Z",
+      "url": "https://github.com/KneelMortals/StayServe"
+    },
+    {
       "name": "portfolio",
       "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
       "language": "HTML",
       "stars": 2,
-      "pushedAt": "2026-12-16T08:40:35Z",
+      "pushedAt": "2026-12-16T21:08:04Z",
       "url": "https://github.com/KneelMortals/portfolio"
     },
     {
@@ -36,17 +44,15 @@
       "stars": 2,
       "pushedAt": "2026-12-08T20:19:54Z",
       "url": "https://github.com/KneelMortals/KneelMortals"
-    },
-    {
-      "name": "StayServe",
-      "description": "A marketplace where students find rooms and room owners list them — live bookings, UPI payments and an admin console.",
-      "language": "Dart",
-      "stars": 1,
-      "pushedAt": "2026-12-08T05:27:09Z",
-      "url": "https://github.com/KneelMortals/StayServe"
     }
   ],
   "commits": [
+    {
+      "repo": "StayServe",
+      "msg": "Keep the room filters of the admin clear of the title",
+      "date": "2026-12-17T03:22:24Z",
+      "url": "https://github.com/KneelMortals/StayServe/commit/d1898fc19f38eb64f9e79049a85710d3e801abfd"
+    },
     {
       "repo": "Chess-with-cmd-line",
       "msg": "Type the credential lines the resolver writes",
@@ -58,12 +64,6 @@
       "msg": "Slim the repository down to what a player actually needs",
       "date": "2026-12-09T19:18:24Z",
       "url": "https://github.com/KneelMortals/A-Normal-Calculator/commit/761575f038f4a18f4066b46a8e4cb80ad9606ca9"
-    },
-    {
-      "repo": "KneelMortals",
-      "msg": "Update programming languages in README",
-      "date": "2026-12-08T20:19:54Z",
-      "url": "https://github.com/KneelMortals/KneelMortals/commit/876d546c8d4158fc8b629e97e2fec6394b074151"
     }
   ]
 }
