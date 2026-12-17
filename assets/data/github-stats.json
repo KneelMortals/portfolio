@@ -1,10 +1,18 @@
 {
-  "updated": "2026-12-17T13:16:06Z",
+  "updated": "2026-12-17T22:10:08Z",
   "user": "KneelMortals",
   "publicRepos": 5,
   "totalStars": 8,
   "joinedYear": 2024,
   "repos": [
+    {
+      "name": "portfolio",
+      "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
+      "language": "HTML",
+      "stars": 2,
+      "pushedAt": "2026-12-17T13:16:08Z",
+      "url": "https://github.com/KneelMortals/portfolio"
+    },
     {
       "name": "StayServe",
       "description": "A marketplace where students find rooms and room owners list them — live bookings, UPI payments and an admin console.",
@@ -12,14 +20,6 @@
       "stars": 1,
       "pushedAt": "2026-12-17T06:31:49Z",
       "url": "https://github.com/KneelMortals/StayServe"
-    },
-    {
-      "name": "portfolio",
-      "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
-      "language": "HTML",
-      "stars": 2,
-      "pushedAt": "2026-12-17T05:59:57Z",
-      "url": "https://github.com/KneelMortals/portfolio"
     },
     {
       "name": "Chess-with-cmd-line",
