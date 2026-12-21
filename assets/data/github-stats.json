@@ -1,25 +1,25 @@
 {
-  "updated": "2026-12-20T21:42:28Z",
+  "updated": "2026-12-21T05:46:18Z",
   "user": "KneelMortals",
   "publicRepos": 5,
   "totalStars": 8,
   "joinedYear": 2024,
   "repos": [
     {
-      "name": "portfolio",
-      "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
-      "language": "HTML",
-      "stars": 2,
-      "pushedAt": "2026-12-20T12:26:42Z",
-      "url": "https://github.com/KneelMortals/portfolio"
-    },
-    {
       "name": "StayServe",
       "description": "A marketplace where students find rooms and room owners list them — live bookings, UPI payments and an admin console.",
       "language": "Dart",
       "stars": 1,
-      "pushedAt": "2026-12-17T06:31:49Z",
+      "pushedAt": "2026-12-21T04:07:30Z",
       "url": "https://github.com/KneelMortals/StayServe"
+    },
+    {
+      "name": "portfolio",
+      "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
+      "language": "HTML",
+      "stars": 2,
+      "pushedAt": "2026-12-20T21:42:30Z",
+      "url": "https://github.com/KneelMortals/portfolio"
     },
     {
       "name": "Chess-with-cmd-line",
@@ -49,9 +49,9 @@
   "commits": [
     {
       "repo": "StayServe",
-      "msg": "Let the admin set the commission up to a hundred per cent",
-      "date": "2026-12-17T06:31:47Z",
-      "url": "https://github.com/KneelMortals/StayServe/commit/5ff2ac3bde6dfdb5e1c38b44ff532841520cfde4"
+      "msg": "Clean up dead files, refresh the locks and release 1.0.1",
+      "date": "2026-12-21T04:06:39Z",
+      "url": "https://github.com/KneelMortals/StayServe/commit/1369c11ba049d0f71e5f87102f70f7c67d668e04"
     },
     {
       "repo": "Chess-with-cmd-line",
