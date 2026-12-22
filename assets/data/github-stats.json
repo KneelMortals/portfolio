@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T14:12:13Z",
+  "updated": "2026-12-22T23:11:55Z",
   "user": "KneelMortals",
   "publicRepos": 5,
   "totalStars": 8,
@@ -10,8 +10,16 @@
       "description": "A marketplace where students find rooms and room owners list them — live bookings, UPI payments and an admin console.",
       "language": "Dart",
       "stars": 1,
-      "pushedAt": "2026-12-22T04:39:46Z",
+      "pushedAt": "2026-12-22T17:22:58Z",
       "url": "https://github.com/KneelMortals/StayServe"
+    },
+    {
+      "name": "portfolio",
+      "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
+      "language": "HTML",
+      "stars": 2,
+      "pushedAt": "2026-12-22T14:12:14Z",
+      "url": "https://github.com/KneelMortals/portfolio"
     },
     {
       "name": "Chess-with-cmd-line",
@@ -20,14 +28,6 @@
       "stars": 1,
       "pushedAt": "2026-12-22T04:38:57Z",
       "url": "https://github.com/KneelMortals/Chess-with-cmd-line"
-    },
-    {
-      "name": "portfolio",
-      "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
-      "language": "HTML",
-      "stars": 2,
-      "pushedAt": "2026-12-22T00:41:49Z",
-      "url": "https://github.com/KneelMortals/portfolio"
     },
     {
       "name": "A-Normal-Calculator",
@@ -49,9 +49,9 @@
   "commits": [
     {
       "repo": "StayServe",
-      "msg": "Harden forced updates with platform links and server minimum-version gate, release 1.0.3",
-      "date": "2026-12-22T04:14:36Z",
-      "url": "https://github.com/KneelMortals/StayServe/commit/132d76b0f12c8608e1db6062191c037ee9faf984"
+      "msg": "Enable forced update to 1.0.3 through Remote Config and server gate",
+      "date": "2026-12-22T17:21:16Z",
+      "url": "https://github.com/KneelMortals/StayServe/commit/27d6e9a3d8e75315fe10831f34bc06bbddf734fe"
     },
     {
       "repo": "Chess-with-cmd-line",
