@@ -1,24 +1,16 @@
 {
-  "updated": "2026-12-22T00:41:47Z",
+  "updated": "2026-12-22T14:12:13Z",
   "user": "KneelMortals",
   "publicRepos": 5,
   "totalStars": 8,
   "joinedYear": 2024,
   "repos": [
     {
-      "name": "portfolio",
-      "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
-      "language": "HTML",
-      "stars": 2,
-      "pushedAt": "2026-12-21T15:33:36Z",
-      "url": "https://github.com/KneelMortals/portfolio"
-    },
-    {
       "name": "StayServe",
       "description": "A marketplace where students find rooms and room owners list them — live bookings, UPI payments and an admin console.",
       "language": "Dart",
       "stars": 1,
-      "pushedAt": "2026-12-21T04:07:30Z",
+      "pushedAt": "2026-12-22T04:39:46Z",
       "url": "https://github.com/KneelMortals/StayServe"
     },
     {
@@ -26,8 +18,16 @@
       "description": "A text-only terminal client for playing chess on Lichess, with a one-time token setup and direct challenges by username.",
       "language": "Python",
       "stars": 1,
-      "pushedAt": "2026-12-10T06:56:37Z",
+      "pushedAt": "2026-12-22T04:38:57Z",
       "url": "https://github.com/KneelMortals/Chess-with-cmd-line"
+    },
+    {
+      "name": "portfolio",
+      "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
+      "language": "HTML",
+      "stars": 2,
+      "pushedAt": "2026-12-22T00:41:49Z",
+      "url": "https://github.com/KneelMortals/portfolio"
     },
     {
       "name": "A-Normal-Calculator",
@@ -49,15 +49,15 @@
   "commits": [
     {
       "repo": "StayServe",
-      "msg": "Clean up dead files, refresh the locks and release 1.0.1",
-      "date": "2026-12-21T04:06:39Z",
-      "url": "https://github.com/KneelMortals/StayServe/commit/1369c11ba049d0f71e5f87102f70f7c67d668e04"
+      "msg": "Harden forced updates with platform links and server minimum-version gate, release 1.0.3",
+      "date": "2026-12-22T04:14:36Z",
+      "url": "https://github.com/KneelMortals/StayServe/commit/132d76b0f12c8608e1db6062191c037ee9faf984"
     },
     {
       "repo": "Chess-with-cmd-line",
       "msg": "Type the credential lines the resolver writes",
       "date": "2026-12-10T06:56:33Z",
-      "url": "https://github.com/KneelMortals/Chess-with-cmd-line/commit/5ba9e1d6bd339df35c7205a1572b6dcb770ab4a1"
+      "url": "https://github.com/KneelMortals/Chess-with-cmd-line/commit/46dab21aff06d2b58af4d0811cd814b9ec49248e"
     },
     {
       "repo": "A-Normal-Calculator",
