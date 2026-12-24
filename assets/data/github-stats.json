@@ -1,25 +1,25 @@
 {
-  "updated": "2026-12-24T06:15:26Z",
+  "updated": "2026-12-24T14:02:00Z",
   "user": "KneelMortals",
   "publicRepos": 5,
   "totalStars": 8,
   "joinedYear": 2024,
   "repos": [
     {
-      "name": "portfolio",
-      "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
-      "language": "HTML",
-      "stars": 2,
-      "pushedAt": "2026-12-23T23:04:39Z",
-      "url": "https://github.com/KneelMortals/portfolio"
-    },
-    {
       "name": "StayServe",
       "description": "A marketplace where students find rooms and room owners list them — live bookings, UPI payments and an admin console.",
       "language": "Dart",
       "stars": 1,
-      "pushedAt": "2026-12-22T17:22:58Z",
+      "pushedAt": "2026-12-24T13:35:53Z",
       "url": "https://github.com/KneelMortals/StayServe"
+    },
+    {
+      "name": "portfolio",
+      "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
+      "language": "HTML",
+      "stars": 2,
+      "pushedAt": "2026-12-24T06:15:27Z",
+      "url": "https://github.com/KneelMortals/portfolio"
     },
     {
       "name": "Chess-with-cmd-line",
@@ -49,9 +49,9 @@
   "commits": [
     {
       "repo": "StayServe",
-      "msg": "Enable forced update to 1.0.3 through Remote Config and server gate",
-      "date": "2026-12-22T17:21:16Z",
-      "url": "https://github.com/KneelMortals/StayServe/commit/27d6e9a3d8e75315fe10831f34bc06bbddf734fe"
+      "msg": "Audit: remove dead code and harden profile, payment and startup flows",
+      "date": "2026-12-24T13:35:43Z",
+      "url": "https://github.com/KneelMortals/StayServe/commit/3d98731942fb0a269142a1655ddb4a63762fe9e8"
     },
     {
       "repo": "Chess-with-cmd-line",
