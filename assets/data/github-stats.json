@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T14:02:00Z",
+  "updated": "2026-12-25T06:10:35Z",
   "user": "KneelMortals",
   "publicRepos": 5,
   "totalStars": 8,
@@ -10,7 +10,7 @@
       "description": "A marketplace where students find rooms and room owners list them — live bookings, UPI payments and an admin console.",
       "language": "Dart",
       "stars": 1,
-      "pushedAt": "2026-12-24T13:35:53Z",
+      "pushedAt": "2026-12-25T03:18:48Z",
       "url": "https://github.com/KneelMortals/StayServe"
     },
     {
@@ -18,7 +18,7 @@
       "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
       "language": "HTML",
       "stars": 2,
-      "pushedAt": "2026-12-24T06:15:27Z",
+      "pushedAt": "2026-12-24T14:02:02Z",
       "url": "https://github.com/KneelMortals/portfolio"
     },
     {
@@ -49,9 +49,9 @@
   "commits": [
     {
       "repo": "StayServe",
-      "msg": "Audit: remove dead code and harden profile, payment and startup flows",
-      "date": "2026-12-24T13:35:43Z",
-      "url": "https://github.com/KneelMortals/StayServe/commit/3d98731942fb0a269142a1655ddb4a63762fe9e8"
+      "msg": "Release 1.0.4 with booking auto-close and commission fixes",
+      "date": "2026-12-25T03:17:21Z",
+      "url": "https://github.com/KneelMortals/StayServe/commit/326699ef91dfe196cba3012ed1b606464c4d59df"
     },
     {
       "repo": "Chess-with-cmd-line",
