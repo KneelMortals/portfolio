@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-27T05:54:08Z",
-  "fideUpdated": "2026-12-27T05:53:49Z",
-  "chesscomUpdated": "2026-12-27T05:54:08Z",
+  "updated": "2026-12-27T13:28:13Z",
+  "fideUpdated": "2026-12-27T13:28:05Z",
+  "chesscomUpdated": "2026-12-27T13:28:13Z",
   "fide": {
     "id": "547039647",
     "url": "https://ratings.fide.com/profile/547039647",
@@ -14,8 +14,8 @@
   "chesscom": {
     "username": "chess_sniffer",
     "url": "https://www.chess.com/member/chess_sniffer",
-    "games": 4393,
-    "peak": 1915,
+    "games": 4399,
+    "peak": 1927,
     "peakBlitz": 1797,
     "peakBullet": 1626
   }

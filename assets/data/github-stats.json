@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T05:54:12Z",
+  "updated": "2026-12-27T13:28:15Z",
   "user": "KneelMortals",
   "publicRepos": 5,
   "totalStars": 8,
@@ -10,7 +10,7 @@
       "description": "DormDost — a student housing marketplace built with Flutter and Firebase.",
       "language": "Dart",
       "stars": 1,
-      "pushedAt": "2026-12-27T04:57:32Z",
+      "pushedAt": "2026-12-27T11:01:18Z",
       "url": "https://github.com/KneelMortals/DormDost"
     },
     {
@@ -18,7 +18,7 @@
       "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
       "language": "HTML",
       "stars": 2,
-      "pushedAt": "2026-12-26T21:55:38Z",
+      "pushedAt": "2026-12-27T05:54:13Z",
       "url": "https://github.com/KneelMortals/portfolio"
     },
     {
@@ -49,9 +49,9 @@
   "commits": [
     {
       "repo": "DormDost",
-      "msg": "Remove all pre-rebrand compatibility identifiers",
-      "date": "2026-12-27T04:57:29Z",
-      "url": "https://github.com/KneelMortals/DormDost/commit/a77e98e6c906b8af0b672e4d7ec9166f9b77af76"
+      "msg": "Open Razorpay Checkout on pay and preset Razorpay review pages",
+      "date": "2026-12-27T11:01:15Z",
+      "url": "https://github.com/KneelMortals/DormDost/commit/04469d79f7826e00623b3cc9a59e6dfcb1092b48"
     },
     {
       "repo": "Chess-with-cmd-line",
