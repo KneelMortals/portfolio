@@ -1,25 +1,25 @@
 {
-  "updated": "2026-12-26T21:55:36Z",
+  "updated": "2026-12-27T05:54:12Z",
   "user": "KneelMortals",
   "publicRepos": 5,
   "totalStars": 8,
   "joinedYear": 2024,
   "repos": [
     {
+      "name": "DormDost",
+      "description": "DormDost — a student housing marketplace built with Flutter and Firebase.",
+      "language": "Dart",
+      "stars": 1,
+      "pushedAt": "2026-12-27T04:57:32Z",
+      "url": "https://github.com/KneelMortals/DormDost"
+    },
+    {
       "name": "portfolio",
       "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
       "language": "HTML",
       "stars": 2,
-      "pushedAt": "2026-12-26T13:16:16Z",
+      "pushedAt": "2026-12-26T21:55:38Z",
       "url": "https://github.com/KneelMortals/portfolio"
-    },
-    {
-      "name": "StayServe",
-      "description": "A marketplace where students find rooms and room owners list them — live bookings, UPI payments and an admin console.",
-      "language": "Dart",
-      "stars": 1,
-      "pushedAt": "2026-12-25T10:23:52Z",
-      "url": "https://github.com/KneelMortals/StayServe"
     },
     {
       "name": "Chess-with-cmd-line",
@@ -48,10 +48,10 @@
   ],
   "commits": [
     {
-      "repo": "StayServe",
-      "msg": "Run the iOS CI job on the Intel macOS runner pool",
-      "date": "2026-12-25T10:23:49Z",
-      "url": "https://github.com/KneelMortals/StayServe/commit/a9df93edf342284a698be6b38596b4011543c3ea"
+      "repo": "DormDost",
+      "msg": "Remove all pre-rebrand compatibility identifiers",
+      "date": "2026-12-27T04:57:29Z",
+      "url": "https://github.com/KneelMortals/DormDost/commit/a77e98e6c906b8af0b672e4d7ec9166f9b77af76"
     },
     {
       "repo": "Chess-with-cmd-line",
