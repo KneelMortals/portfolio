@@ -1,10 +1,18 @@
 {
-  "updated": "2026-12-27T13:28:15Z",
+  "updated": "2026-12-27T22:23:42Z",
   "user": "KneelMortals",
   "publicRepos": 5,
   "totalStars": 8,
   "joinedYear": 2024,
   "repos": [
+    {
+      "name": "portfolio",
+      "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
+      "language": "HTML",
+      "stars": 2,
+      "pushedAt": "2026-12-27T13:28:17Z",
+      "url": "https://github.com/KneelMortals/portfolio"
+    },
     {
       "name": "DormDost",
       "description": "DormDost — a student housing marketplace built with Flutter and Firebase.",
@@ -12,14 +20,6 @@
       "stars": 1,
       "pushedAt": "2026-12-27T11:01:18Z",
       "url": "https://github.com/KneelMortals/DormDost"
-    },
-    {
-      "name": "portfolio",
-      "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
-      "language": "HTML",
-      "stars": 2,
-      "pushedAt": "2026-12-27T05:54:13Z",
-      "url": "https://github.com/KneelMortals/portfolio"
     },
     {
       "name": "Chess-with-cmd-line",
