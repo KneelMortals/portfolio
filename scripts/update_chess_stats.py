@@ -26,12 +26,13 @@ import html as html_lib
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 import time
 from datetime import datetime, timezone
 from urllib.parse import quote
+
+from render_resume import render_pdf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_PATH = os.path.join(ROOT, "assets", "data", "chess-stats.json")
@@ -485,56 +486,6 @@ def patch_resume(stats):
     return True
 
 
-def chrome_binary():
-    for candidate in (
-        os.environ.get("CHROME_BIN"),
-        shutil.which("google-chrome"),
-        shutil.which("google-chrome-stable"),
-        shutil.which("chromium"),
-        shutil.which("chromium-browser"),
-        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    ):
-        if candidate and os.path.exists(candidate):
-            return candidate
-    return None
-
-
-def render_pdf():
-    """Render the resume html to a one-page pdf with headless Chrome."""
-    binary = chrome_binary()
-    if not binary:
-        print("  no chrome binary found, skipping the pdf")
-        return False
-
-    subprocess.run(
-        [
-            binary,
-            "--headless",
-            "--disable-gpu",
-            "--no-sandbox",
-            "--no-pdf-header-footer",
-            "--print-to-pdf=%s" % RESUME_PDF,
-            "file://%s" % RESUME_HTML,
-        ],
-        capture_output=True,
-        text=True,
-        timeout=180,
-    )
-    if not os.path.exists(RESUME_PDF):
-        print("  pdf was not written")
-        return False
-
-    try:
-        import pypdf
-
-        pages = len(pypdf.PdfReader(RESUME_PDF).pages)
-        if pages != 1:
-            print("  WARNING: the resume is %d pages, expected 1" % pages)
-    except Exception:
-        pass
-    return True
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -570,8 +521,8 @@ def main():
             or os.path.getmtime(RESUME_HTML) > os.path.getmtime(RESUME_PDF)
         )
         if stale:
-            render_pdf()
-            print("  re-rendered assets/shaurya-pratap-rai-resume.pdf")
+            pages = render_pdf()
+            print("  re-rendered assets/shaurya-pratap-rai-resume.pdf (%d page)" % pages)
         else:
             print("  resume pdf is already up to date")
 

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shaurya Pratap Rai — Software Engineer (Flutter + Firebase)</title>
-<meta name="description" content="Software engineer building production mobile software end to end: Flutter clients, TypeScript Cloud Functions backends, and Firestore security rules. Currently shipping StayServe, a student housing marketplace.">
+<meta name="description" content="Software engineer building production mobile software end to end: Flutter clients, TypeScript Cloud Functions backends, and Firestore security rules. Currently shipping DormDost, a student housing marketplace live at dormdost.com.">
 <meta name="author" content="Shaurya Pratap Rai">
 <meta name="theme-color" content="#f4f2ec">
 
@@ -91,8 +91,9 @@
       Lucknow. I work end to end on production apps — the Flutter interface,
       the Firebase backend that owns the money and the permissions, and the
       tests that keep both honest. Right now I am shipping
-      <strong>StayServe</strong>, a student housing marketplace with live
-      bookings, UPI payments and an admin console.
+      <strong>DormDost</strong>, a student housing marketplace live at
+      dormdost.com on the web and Android, with booking requests, owner chat,
+      Razorpay checkout and an admin console.
     </p>
 
     <div class="hero__actions reveal" data-delay="4">
@@ -137,7 +138,7 @@
 
     <div class="schematic reveal" data-delay="3" role="img"
          aria-label="System schematic: a Flutter client calls Cloud Functions, which own every write to Firestore, Storage and Authentication; a trust boundary stops clients from changing roles.">
-      <p class="schematic__caption">System sketch — StayServe</p>
+      <p class="schematic__caption">System sketch — DormDost</p>
 
       <div class="schematic__node schematic__node--client">
         <span class="schematic__label">01 · Client</span>
@@ -153,7 +154,7 @@
 
       <div class="schematic__node schematic__node--server">
         <span class="schematic__label">02 · Server</span>
-        <span class="schematic__title">36 Cloud Functions</span>
+        <span class="schematic__title">69 Cloud Functions</span>
         <span class="schematic__meta">Node 22 · TypeScript · idempotent writes</span>
       </div>
 
@@ -162,7 +163,7 @@
       <div class="schematic__node schematic__node--data">
         <span class="schematic__label">03 · Data</span>
         <span class="schematic__title">Firestore · Storage · Auth</span>
-        <span class="schematic__meta">1,227 lines of security rules</span>
+        <span class="schematic__meta">1,390 lines of security rules</span>
       </div>
     </div>
   </div>
@@ -174,19 +175,19 @@
     <p class="activity__label"><span class="pulse-dot"></span> Recent commits</p>
     <ul class="activity__list" id="commitFeed">
       <li class="activity__item">
-        <span class="activity__repo">portfolio</span>
-        <span class="activity__msg">Make the GitHub figures live data</span>
+        <span class="activity__repo">DormDost</span>
+        <span class="activity__msg">Point web pages and manifest at cache-busted DormDost icon URLs</span>
+        <span class="activity__date">2026-12-28</span>
+      </li>
+      <li class="activity__item">
+        <span class="activity__repo">Chess-with-cmd-line</span>
+        <span class="activity__msg">Type the credential lines the resolver writes</span>
         <span class="activity__date">2026-12-10</span>
       </li>
       <li class="activity__item">
         <span class="activity__repo">A-Normal-Calculator</span>
         <span class="activity__msg">Slim the repository down to what a player actually needs</span>
         <span class="activity__date">2026-12-09</span>
-      </li>
-      <li class="activity__item">
-        <span class="activity__repo">KneelMortals</span>
-        <span class="activity__msg">Update programming languages in README</span>
-        <span class="activity__date">2026-12-08</span>
       </li>
     </ul>
     <p class="activity__note" id="commitNote">Live from the GitHub API</p>
@@ -199,12 +200,30 @@
     <p class="repos__label"><span class="pulse-dot"></span> Latest repositories</p>
     <ul class="repos__list" id="repoList">
       <li class="repos__item">
+        <a class="repos__name" href="https://github.com/KneelMortals/DormDost">DormDost</a>
+        <p class="repos__desc">DormDost — a student housing marketplace built with Flutter and Firebase.</p>
+        <p class="repos__meta">
+          <span class="repos__lang">Dart</span>
+          <span class="repos__stars">★ 1</span>
+          <span class="repos__date">28 Dec 2026</span>
+        </p>
+      </li>
+      <li class="repos__item">
         <a class="repos__name" href="https://github.com/KneelMortals/portfolio">portfolio</a>
         <p class="repos__desc">Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.</p>
         <p class="repos__meta">
           <span class="repos__lang">HTML</span>
           <span class="repos__stars">★ 2</span>
-          <span class="repos__date">10 Dec 2026</span>
+          <span class="repos__date">27 Dec 2026</span>
+        </p>
+      </li>
+      <li class="repos__item">
+        <a class="repos__name" href="https://github.com/KneelMortals/Chess-with-cmd-line">Chess-with-cmd-line</a>
+        <p class="repos__desc">A text-only terminal client for playing chess on Lichess, with a one-time token setup and direct challenges by username.</p>
+        <p class="repos__meta">
+          <span class="repos__lang">Python</span>
+          <span class="repos__stars">★ 1</span>
+          <span class="repos__date">22 Dec 2026</span>
         </p>
       </li>
       <li class="repos__item">
@@ -224,26 +243,8 @@
           <span class="repos__date">8 Dec 2026</span>
         </p>
       </li>
-      <li class="repos__item">
-        <a class="repos__name" href="https://github.com/KneelMortals/Chess-with-cmd-line">Chess-with-cmd-line</a>
-        <p class="repos__desc">A text-only terminal client for playing chess on Lichess, with a one-time token setup and direct challenges by username.</p>
-        <p class="repos__meta">
-          <span class="repos__lang">Python</span>
-          <span class="repos__stars">★ 1</span>
-          <span class="repos__date">8 Dec 2026</span>
-        </p>
-      </li>
-      <li class="repos__item">
-        <a class="repos__name" href="https://github.com/KneelMortals/StayServe">StayServe</a>
-        <p class="repos__desc">A marketplace where students find rooms and room owners list them — live bookings, UPI payments and an admin console.</p>
-        <p class="repos__meta">
-          <span class="repos__lang">Dart</span>
-          <span class="repos__stars">★ 1</span>
-          <span class="repos__date">8 Dec 2026</span>
-        </p>
-      </li>
     </ul>
-    <p class="repos__note" id="repoNote">8 stars — checked 10 Dec 2026, 03:08 UTC</p>
+    <p class="repos__note" id="repoNote">8 stars — checked 28 Dec 2026, 06:47 UTC</p>
   </div>
 </section>
 
@@ -261,12 +262,12 @@
     </div>
   </div>
 
-  <!-- ---------- 01.1 StayServe ---------- -->
+  <!-- ---------- 01.1 DormDost ---------- -->
   <article class="entry entry--wide reveal">
     <div class="entry__head">
       <span class="entry__index">01.1</span>
       <div class="entry__titleline">
-        <h3>StayServe</h3>
+        <h3>DormDost</h3>
         <span class="entry__badge">Production</span>
       </div>
       <p class="entry__role">Solo developer — client, backend, security rules, CI</p>
@@ -276,41 +277,44 @@
       <div class="entry__body">
         <h4 class="entry__sub">What it is</h4>
         <p>
-          A marketplace where students find rooms and room owners list them.
-          Students browse verified listings, message an owner, request a
-          booking and pay the platform fee by UPI. Owners publish rooms and
-          settle invoices. Admins verify submitted payments, manage users and
-          decide which city the app opens in next.
+          A student housing marketplace live at <strong>dormdost.com</strong>
+          on the web and on Android. Students browse verified listings, message
+          an owner, request a booking and pay the one-time platform fee through
+          Razorpay Checkout. Owners publish rooms, answer requests and settle
+          invoices. Admins manage users, listings, the fee and the rollout
+          areas — payments are confirmed automatically, with no manual
+          verification step.
         </p>
 
         <h4 class="entry__sub">How it is built</h4>
         <ul class="entry__list">
-          <li><strong>Client</strong> — Flutter with Riverpod for state and go_router for navigation; hand-written models, no code generation.</li>
-          <li><strong>Backend</strong> — 36 Cloud Functions on Node 22 in TypeScript. Every side effect (bookings, invoices, notifications, OTP, role claims) runs server-side.</li>
-          <li><strong>Security</strong> — 1,227 lines of Firestore rules and 133 of Storage rules. The role field is server-owned: no client write can grant it.</li>
-          <li><strong>Payments</strong> — the UPI intent is built on the server, so the client can never choose the payee or the amount.</li>
-          <li><strong>Release</strong> — split APKs per ABI for direct installs and an Android App Bundle for Play, because a universal APK breaks the 40 MB per-device limit.</li>
+          <li><strong>Client</strong> — Flutter with Riverpod for state and go_router for navigation; hand-written models, no code generation. One codebase ships Android and the web.</li>
+          <li><strong>Backend</strong> — 69 Cloud Functions on Node 22 in TypeScript. Every side effect (bookings, payments, invoices, notifications, OTP, role claims) runs server-side.</li>
+          <li><strong>Security</strong> — 1,249 lines of Firestore rules and 141 of Storage rules. Roles and room occupancy are server-owned, exact locations stay private until a request is accepted, and App Check guards the callables.</li>
+          <li><strong>Payments</strong> — Razorpay orders are created on the server, the checkout signature is verified server-side and a signed webhook settles the payment; a captured payment for a booking that can no longer activate is refunded automatically.</li>
+          <li><strong>Release</strong> — split APKs per ABI and an Android App Bundle, because a universal APK breaks the 40 MB limit; the 1.0.6 rollout adds a forced-update gate checked against Remote Config and the server.</li>
         </ul>
 
         <div class="entry__links">
-          <a class="btn btn--ink btn--sm" href="https://github.com/KneelMortals/StayServe" target="_blank" rel="noopener">Source code</a>
-          <span class="entry__linknote">Dart + TypeScript · MIT-friendly repo · CI on every push</span>
+          <a class="btn btn--ink btn--sm" href="https://dormdost.com" target="_blank" rel="noopener">Live site</a>
+          <a class="btn btn--line btn--sm" href="https://github.com/KneelMortals/DormDost" target="_blank" rel="noopener">Source code</a>
+          <span class="entry__linknote">Dart + TypeScript · CI on every push · v1.0.6</span>
         </div>
       </div>
 
       <aside class="entry__side">
         <div class="metrics">
           <div class="metric">
-            <span class="metric__num" data-count="159">0</span>
+            <span class="metric__num" data-count="182">0</span>
             <span class="metric__label">Source files</span>
           </div>
           <div class="metric">
-            <span class="metric__num" data-count="36">0</span>
+            <span class="metric__num" data-count="69">0</span>
             <span class="metric__label">Cloud Functions</span>
           </div>
           <div class="metric">
-            <span class="metric__num" data-count="74">0</span>
-            <span class="metric__label">Test files</span>
+            <span class="metric__num" data-count="734">0</span>
+            <span class="metric__label">Flutter tests</span>
           </div>
           <div class="metric">
             <span class="metric__num" data-count="13">0</span>
@@ -322,17 +326,17 @@
           <p class="filetree__title">Repository</p>
           <ul class="filetree__list">
             <li><span class="filetree__dir">lib/features</span><span class="filetree__note">13 modules</span></li>
-            <li><span class="filetree__dir">functions/src</span><span class="filetree__note">36 functions</span></li>
-            <li><span class="filetree__dir">firestore.rules</span><span class="filetree__note">1,227 lines</span></li>
-            <li><span class="filetree__dir">storage.rules</span><span class="filetree__note">133 lines</span></li>
-            <li><span class="filetree__dir">test/</span><span class="filetree__note">74 test files</span></li>
+            <li><span class="filetree__dir">functions/src</span><span class="filetree__note">69 functions</span></li>
+            <li><span class="filetree__dir">firestore.rules</span><span class="filetree__note">1,249 lines</span></li>
+            <li><span class="filetree__dir">storage.rules</span><span class="filetree__note">141 lines</span></li>
+            <li><span class="filetree__dir">test/</span><span class="filetree__note">78 test files</span></li>
           </ul>
         </div>
 
         <figure class="shot shot--app">
-          <img src="assets/img/stayserve-1.jpg" loading="lazy"
-               alt="StayServe mobile application splash screen">
-          <figcaption>StayServe on Android</figcaption>
+          <img src="assets/img/dormdost-1.jpg" loading="lazy"
+               alt="DormDost brand card — Flutter and Firebase student housing marketplace">
+          <figcaption>DormDost · v1.0.6</figcaption>
         </figure>
       </aside>
     </div>
@@ -510,10 +514,11 @@
       <h3 class="stack__heading">Backend & data</h3>
       <ul class="stack__list">
         <li><span class="stack__name">Cloud Functions</span><span class="stack__use">Node 22, TypeScript</span></li>
-        <li><span class="stack__name">Cloud Firestore</span><span class="stack__use">26 collections, composite indexes</span></li>
+        <li><span class="stack__name">Cloud Firestore</span><span class="stack__use">28 collections, composite indexes</span></li>
         <li><span class="stack__name">Auth · App Check</span><span class="stack__use">Identity and app attestation</span></li>
         <li><span class="stack__name">Cloud Storage</span><span class="stack__use">Room photos and documents</span></li>
         <li><span class="stack__name">Messaging</span><span class="stack__use">Push notifications</span></li>
+        <li><span class="stack__name">Razorpay</span><span class="stack__use">Server-created orders, signed webhooks, refunds</span></li>
       </ul>
     </div>
 
@@ -523,7 +528,7 @@
         <li><span class="stack__name">Firestore Rules</span><span class="stack__use">Server-owned roles and writes</span></li>
         <li><span class="stack__name">Firebase Emulator</span><span class="stack__use">Rules test suite in CI</span></li>
         <li><span class="stack__name">GitHub Actions</span><span class="stack__use">Pinned actions, analysis and tests</span></li>
-        <li><span class="stack__name">flutter_test</span><span class="stack__use">Widget, unit and integration tests</span></li>
+        <li><span class="stack__name">flutter_test</span><span class="stack__use">734 widget and unit tests</span></li>
         <li><span class="stack__name">App Check</span><span class="stack__use">Request attestation</span></li>
       </ul>
     </div>
@@ -541,10 +546,10 @@
   </div>
 
   <div class="factbar reveal">
-    <div class="factbar__item"><span class="factbar__num">66.8k</span><span class="factbar__label">Lines of Dart & TypeScript written by hand</span></div>
+    <div class="factbar__item"><span class="factbar__num">72.2k</span><span class="factbar__label">Lines of Dart & TypeScript written by hand</span></div>
     <div class="factbar__item"><span class="factbar__num" id="repoCount">5</span><span class="factbar__label">Public repositories</span></div>
     <div class="factbar__item"><span class="factbar__num" id="joinedYear">2024</span><span class="factbar__label">Joined GitHub</span></div>
-    <div class="factbar__item"><span class="factbar__num">2.7 MB</span><span class="factbar__label">Source in StayServe alone</span></div>
+    <div class="factbar__item"><span class="factbar__num">2.8 MB</span><span class="factbar__label">Source in DormDost alone</span></div>
   </div>
 </section>
 
@@ -579,9 +584,10 @@
       <div class="principle__body">
         <h3>Money never touches the client</h3>
         <p>
-          The UPI intent is assembled server-side, so the client can neither
-          pick the payee nor change the amount. The app opens an intent; it
-          cannot forge one.
+          Razorpay orders are created server-side, so the client can neither
+          pick the amount nor invent an order. The server verifies the checkout
+          signature and the signed webhook before a booking activates — and
+          refunds automatically when it no longer can.
         </p>
       </div>
     </li>
@@ -657,8 +663,8 @@
     <div class="timeline__row">
       <span class="timeline__year">2026</span>
       <div class="timeline__what">
-        <h3>StayServe goes live</h3>
-        <p>The student housing marketplace ships with bookings, UPI fee collection, owner invoicing and an admin console for verifying payments and managing rollout areas.</p>
+        <h3>DormDost goes live</h3>
+        <p>The student housing marketplace ships on Android and the web at dormdost.com — booking requests, owner chat, Razorpay checkout, OTP sign-in and a forced-update gate.</p>
       </div>
     </div>
     <div class="timeline__row">
@@ -735,18 +741,18 @@
         <span class="rating__note" id="fideBlitzNote">peak 1661</span>
       </div>
       <div class="rating">
-        <span class="rating__num" id="ccPeak">1909</span>
+        <span class="rating__num" id="ccPeak">1927</span>
         <span class="rating__label">Chess.com peak</span>
-        <span class="rating__note" id="ccPeakNote">4,230 games</span>
+        <span class="rating__note" id="ccPeakNote">4,400 games</span>
       </div>
       <div class="rating">
-        <span class="rating__num" id="ccBlitzPeak">1756</span>
+        <span class="rating__num" id="ccBlitzPeak">1797</span>
         <span class="rating__label">Chess.com Blitz</span>
         <span class="rating__note" id="ccBlitzNote">bullet peak 1626</span>
       </div>
     </div>
     <p class="ratings__stamp" id="statsStamp">
-      FIDE and Chess.com figures refresh automatically &mdash; checked 10 Dec 2026, 03:50 UTC.
+      FIDE and Chess.com figures refresh automatically &mdash; checked 28 Dec 2026, 06:47 UTC.
     </p>
   </div>
 

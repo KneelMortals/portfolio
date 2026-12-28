@@ -18,8 +18,9 @@ assets/resume.html                 source of the one-page resume PDF
 assets/shaurya-pratap-rai-resume.pdf
 assets/data/chess-stats.json       FIDE + Chess.com figures
 assets/data/github-stats.json      public repositories and recent commits
-assets/img/                        profile, app screenshot, favicon, OG image
-scripts/update_chess_stats.py      fetches the chess figures
+assets/img/                        profile, DormDost splash, favicon, OG image
+scripts/render_resume.py           resume generator: validates + renders the PDF
+scripts/update_chess_stats.py      fetches the chess figures, patches the resume ratings
 scripts/update_github_stats.py     fetches the repositories and commits
 .github/workflows/                 the scheduled job that keeps them current
 .nojekyll                          tells GitHub Pages to serve the files as they are
@@ -86,20 +87,21 @@ python3 scripts/update_github_stats.py                # repositories + commits
 
 ## Updating the resume
 
-`assets/shaurya-pratap-rai-resume.pdf` is rendered from
-`assets/resume.html`, which is a print-styled page. The scheduled job
-patches the two FIDE ratings in it and re-renders the PDF, so the resume and
-the site never disagree. Render it by hand with headless Chrome:
+`assets/resume.html` is the source of truth;
+`assets/shaurya-pratap-rai-resume.pdf` is generated from it by
+`scripts/render_resume.py` (headless Chrome). The scheduled job patches the
+two FIDE ratings in the HTML, then runs the generator, so the resume and the
+site never disagree.
 
 ```sh
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-  --headless --disable-gpu --no-pdf-header-footer \
-  --print-to-pdf="$(pwd)/assets/shaurya-pratap-rai-resume.pdf" \
-  "file://$(pwd)/assets/resume.html"
+python3 scripts/render_resume.py            # validate + render the one-page PDF
+python3 scripts/render_resume.py --check-only  # validate the html + existing PDF
 ```
 
-Keep it to a single page, and update the copy in `index.html` when the resume
-changes so the two never disagree.
+The generator checks the PDF is exactly one page (with `pypdf` when
+installed) and refuses forbidden personal details — phone number, Class XII
+marks, scholarship — or the old StayServe name. Keep the copy in
+`index.html` in step with the resume.
 
 ## Content source
 
@@ -109,7 +111,8 @@ Everything on the page comes from real, verifiable data:
 - Chess.com — <https://www.chess.com/member/chess_sniffer>
 - Projects, languages, repositories and commits — the GitHub API for
   `KneelMortals`
-- StayServe figures — the repository itself
+- DormDost figures — the repository at `~/Desktop/DormDost`
+  (<https://github.com/KneelMortals/DormDost>) and <https://dormdost.com>
 
 Update the project descriptions in the `#work` section whenever something
 changes.

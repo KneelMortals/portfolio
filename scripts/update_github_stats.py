@@ -45,9 +45,9 @@ DESCRIPTION_FALLBACK = {
         "Hand-written HTML, CSS and JavaScript — no framework, no build "
         "step, no analytics."
     ),
-    "StayServe": (
-        "A marketplace where students find rooms and room owners list them "
-        "— live bookings, UPI payments and an admin console."
+    "DormDost": (
+        "DormDost — a student housing marketplace built with Flutter and "
+        "Firebase."
     ),
 }
 

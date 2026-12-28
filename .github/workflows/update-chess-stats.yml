@@ -37,21 +37,15 @@ jobs:
         run: pip install --quiet pypdf
 
       - name: Fetch FIDE and Chess.com
-        run: python scripts/update_chess_stats.py --render-pdf
+        run: python scripts/update_chess_stats.py
 
       - name: Fetch the GitHub repositories
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/update_github_stats.py
 
-      - name: Check the resume is still one page
-        run: |
-          python - <<'PY'
-          import pypdf, sys
-          pages = len(pypdf.PdfReader('assets/shaurya-pratap-rai-resume.pdf').pages)
-          print(f'resume pages: {pages}')
-          sys.exit(0 if pages == 1 else 1)
-          PY
+      - name: Generate the one-page resume PDF
+        run: python scripts/render_resume.py
 
       - name: Commit the refresh
         run: |
