@@ -1,25 +1,25 @@
 {
-  "updated": "2026-12-27T22:23:42Z",
+  "updated": "2026-12-28T06:47:43Z",
   "user": "KneelMortals",
   "publicRepos": 5,
   "totalStars": 8,
   "joinedYear": 2024,
   "repos": [
     {
-      "name": "portfolio",
-      "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
-      "language": "HTML",
-      "stars": 2,
-      "pushedAt": "2026-12-27T13:28:17Z",
-      "url": "https://github.com/KneelMortals/portfolio"
-    },
-    {
       "name": "DormDost",
       "description": "DormDost — a student housing marketplace built with Flutter and Firebase.",
       "language": "Dart",
       "stars": 1,
-      "pushedAt": "2026-12-27T11:01:18Z",
+      "pushedAt": "2026-12-28T06:08:00Z",
       "url": "https://github.com/KneelMortals/DormDost"
+    },
+    {
+      "name": "portfolio",
+      "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
+      "language": "HTML",
+      "stars": 2,
+      "pushedAt": "2026-12-27T22:23:43Z",
+      "url": "https://github.com/KneelMortals/portfolio"
     },
     {
       "name": "Chess-with-cmd-line",
@@ -49,9 +49,9 @@
   "commits": [
     {
       "repo": "DormDost",
-      "msg": "Open Razorpay Checkout on pay and preset Razorpay review pages",
-      "date": "2026-12-27T11:01:15Z",
-      "url": "https://github.com/KneelMortals/DormDost/commit/04469d79f7826e00623b3cc9a59e6dfcb1092b48"
+      "msg": "Point web pages and manifest at cache-busted DormDost icon URLs",
+      "date": "2026-12-28T06:07:58Z",
+      "url": "https://github.com/KneelMortals/DormDost/commit/32a460a55702d3ac9604563dbd16dc0ee5fdb017"
     },
     {
       "repo": "Chess-with-cmd-line",
