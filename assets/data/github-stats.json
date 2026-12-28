@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T14:32:41Z",
+  "updated": "2026-12-28T22:33:25Z",
   "user": "KneelMortals",
   "publicRepos": 5,
   "totalStars": 8,
@@ -10,7 +10,7 @@
       "description": "Hand-written HTML, CSS and JavaScript — no framework, no build step, no analytics.",
       "language": "HTML",
       "stars": 2,
-      "pushedAt": "2026-12-28T14:28:55Z",
+      "pushedAt": "2026-12-28T14:47:06Z",
       "url": "https://github.com/KneelMortals/portfolio"
     },
     {
@@ -49,9 +49,9 @@
   "commits": [
     {
       "repo": "portfolio",
-      "msg": "Use a real DormDost phone screenshot on the site",
-      "date": "2026-12-28T14:28:51Z",
-      "url": "https://github.com/KneelMortals/portfolio/commit/75adc9b9f0aa7ffeebd24af5607a667939a69fe3"
+      "msg": "Polish the dossier: motion, micro-interactions, copy-email, back-to-top",
+      "date": "2026-12-28T14:47:03Z",
+      "url": "https://github.com/KneelMortals/portfolio/commit/b4dc84c024914bf45a6f5e4c4ab6d36aceeed796"
     },
     {
       "repo": "DormDost",
